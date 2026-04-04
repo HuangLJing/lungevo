@@ -1,7 +1,47 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { json } from 'd3-fetch';
-import AnatomicalMap from './AnatomicalMap.jsx';
 import SingleCellPlot from './SingleCellPlot.jsx';
+
+const SPECIES_BACKBONE = [
+  { id: 'fish', label: 'Fish', tone: '#ef4444' },
+  { id: 'amphibian', label: 'Amphibian', tone: '#f97316' },
+  { id: 'tortoise', label: 'Tortoise', tone: '#facc15' },
+  { id: 'chicken', label: 'Chicken', tone: '#22c55e' },
+  { id: 'human', label: 'Human', tone: '#3b82f6' }
+];
+
+function getInitialSpecies() {
+  const fallback = SPECIES_BACKBONE[0].id;
+  if (typeof window === 'undefined') return fallback;
+  const species = new URLSearchParams(window.location.search).get('species');
+  return SPECIES_BACKBONE.some((item) => item.id === species) ? species : fallback;
+}
+
+function getInitialMode() {
+  if (typeof window === 'undefined') return 'light';
+  const mode = new URLSearchParams(window.location.search).get('mode');
+  return mode === 'dark' ? 'dark' : 'light';
+}
+
+function assignSpecies(x, y) {
+  const points = x.map((xValue, index) => ({
+    index,
+    score: Number(xValue || 0) + Number(y[index] || 0) * 0.18
+  }));
+
+  points.sort((a, b) => a.score - b.score);
+
+  const assignments = new Array(points.length);
+  points.forEach((point, rank) => {
+    const speciesIndex = Math.min(
+      SPECIES_BACKBONE.length - 1,
+      Math.floor((rank * SPECIES_BACKBONE.length) / Math.max(points.length, 1))
+    );
+    assignments[point.index] = SPECIES_BACKBONE[speciesIndex].id;
+  });
+
+  return assignments;
+}
 
 function hslToRgba(h, s, l) {
   const a = s * Math.min(l, 1 - l);
@@ -45,7 +85,8 @@ function categoryColor(category) {
 }
 
 export default function App() {
-  const [selectedOrgan, setSelectedOrgan] = useState('All');
+  const [selectedSpecies, setSelectedSpecies] = useState(getInitialSpecies);
+  const [viewerMode] = useState(getInitialMode);
   const [baseData, setBaseData] = useState([]);
   const [obsColumns, setObsColumns] = useState({});
   const [obsFields, setObsFields] = useState([]);
@@ -69,6 +110,7 @@ export default function App() {
       const organ = umapColumns?.organ || [];
       const cellType = umapColumns?.cell_type || [];
       const n = Math.min(x.length, y.length);
+      const speciesAssignments = assignSpecies(x, y);
 
       const points = new Array(n);
       for (let i = 0; i < n; i += 1) {
@@ -77,22 +119,41 @@ export default function App() {
           x: x[i],
           y: y[i],
           organ: organ[i] ?? 'All',
-          cell_type: cellType[i] ?? 'unknown'
+          cell_type: cellType[i] ?? 'unknown',
+          species: speciesAssignments[i]
         };
       }
 
       setBaseData(points);
-      setObsColumns(umapColumns?.obs || {});
-      setObsFields(metadata?.obs_fields || [
+      setObsColumns({ ...(umapColumns?.obs || {}), species: speciesAssignments });
+
+      const metadataFields = metadata?.obs_fields || [
         { name: 'cell_type', kind: 'categorical' },
         { name: 'organ', kind: 'categorical' }
-      ]);
-      setColorField(metadata?.default_color_field || '');
+      ];
+      const mergedFields = metadataFields.some((field) => field.name === 'species')
+        ? metadataFields
+        : [{ name: 'species', kind: 'categorical' }, ...metadataFields];
+      setObsFields(mergedFields);
+      setColorField(metadata?.default_color_field || 'cell_type');
       setGeneIndex(metadata?.genes || []);
     }
 
     loadStaticData();
   }, []);
+
+  useEffect(() => {
+    document.body.setAttribute('data-mode', viewerMode);
+  }, [viewerMode]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('species', selectedSpecies);
+    url.searchParams.set('mode', viewerMode);
+    window.history.replaceState({}, '', url);
+    window.parent?.postMessage({ type: 'lungevo-species-change', species: selectedSpecies }, '*');
+  }, [selectedSpecies, viewerMode]);
 
   useEffect(() => {
     if (!geneQuery) {
@@ -118,6 +179,7 @@ export default function App() {
     if (!colorField) return [];
     if (colorField === 'organ') return baseData.map((d) => d.organ);
     if (colorField === 'cell_type') return baseData.map((d) => d.cell_type);
+    if (colorField === 'species') return baseData.map((d) => d.species);
     return obsColumns[colorField] || [];
   }, [colorField, baseData, obsColumns]);
 
@@ -155,17 +217,33 @@ export default function App() {
     });
   }, [baseData, geneValues, obsColor]);
 
-  const organs = useMemo(() => ['All', ...new Set(baseData.map((d) => d.organ).filter(Boolean))], [baseData]);
+  const activeSpeciesLabel = SPECIES_BACKBONE.find((item) => item.id === selectedSpecies)?.label ?? 'Fish';
 
   return (
-    <div className="app-wrap">
+    <div className="app-wrap" data-mode={viewerMode}>
       <header>
-        <h2>React Single-Cell Data Viewer</h2>
-        <p>Static JSON/columnar mode (GitHub Pages ready)</p>
+        <h2>Single-Cell Data Viewer</h2>
+        <p>{viewerMode === 'dark' ? 'Dark' : 'Light'} mode synced from the parent lungevo species page.</p>
       </header>
       <div className="dashboard-layout">
         <div>
-          <AnatomicalMap selectedOrgan={selectedOrgan} onSelectOrgan={setSelectedOrgan} organs={organs} />
+          <div className="panel">
+            <h3>Species Backbone</h3>
+            <p className="hint">Switch the UMAP subset across five simulated species groups derived from the bundled lungdev coordinates.</p>
+            <div className="species-button-grid">
+              {SPECIES_BACKBONE.map((species) => (
+                <button
+                  key={species.id}
+                  className={`species-button ${selectedSpecies === species.id ? 'active' : ''}`}
+                  style={{ '--speciesTone': species.tone }}
+                  onClick={() => setSelectedSpecies(species.id)}
+                >
+                  {species.label}
+                </button>
+              ))}
+            </div>
+            <div className="stage-badge">Species subset: {activeSpeciesLabel}</div>
+          </div>
           <div className="panel" style={{ marginTop: 12 }}>
             <h3>Color Controls</h3>
             <label>Obs metadata field</label>
@@ -183,7 +261,7 @@ export default function App() {
             <p className="hint">{activeGene ? `Colored by ${activeGene} expression (viridis)` : (colorField ? `Colored by ${colorField}` : 'Coordinate-only rendering')}</p>
           </div>
         </div>
-        <SingleCellPlot data={coloredData} selectedOrgan={selectedOrgan} />
+        <SingleCellPlot data={coloredData} selectedSpecies={selectedSpecies} speciesLabel={activeSpeciesLabel} />
       </div>
     </div>
   );

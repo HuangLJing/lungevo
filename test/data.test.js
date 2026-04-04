@@ -1,53 +1,81 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  browseRows,
-  detailEvidenceRows,
-  detailRecord,
-  featuredRecords,
-  provenanceHistory,
-  recentPublications,
-  siteSummaries,
   DATA_VERSION,
-  DETERMINISTIC_SEED
+  DETERMINISTIC_SEED,
+  databasePortfolio,
+  datasetReleases,
+  homologyGroups,
+  navigationItems,
+  provenanceHistory,
+  siteMeta,
+  speciesBackbone
 } from '../src/data.js';
 
-test('featured placeholder records include confidence labels', () => {
-  assert.equal(featuredRecords.length, 3);
-  assert.ok(featuredRecords.every((record) => typeof record.confidence === 'string' && record.confidence.length > 0));
+test('portfolio exposes the four orthogonal lung database axes', () => {
+  assert.equal(databasePortfolio.length, 4);
+  assert.deepEqual(
+    databasePortfolio.map((site) => site.id),
+    ['lungdev', 'lunginf', 'lungcancer', 'lungevo']
+  );
 });
 
-test('browse rows expose required columns', () => {
-  for (const row of browseRows) {
-    assert.ok(row.id && row.name && row.species && row.ligand && row.evidence);
-  }
+test('lungevo navigation uses the planned MVP routes', () => {
+  assert.deepEqual(
+    navigationItems.map((item) => item.id),
+    ['home', 'species', 'programs', 'orthologs', 'datasets', 'about']
+  );
 });
 
-test('detail evidence scores are parseable numbers', () => {
-  assert.ok(detailEvidenceRows.every((row) => Number.isFinite(Number(row.score))));
+test('species backbone is ordered from fish to human', () => {
+  assert.equal(speciesBackbone.length, 5);
+  assert.deepEqual(speciesBackbone.map((species) => species.rank), [1, 2, 3, 4, 5]);
+  assert.deepEqual(speciesBackbone.map((species) => species.label), [
+    'Fish',
+    'Amphibian',
+    'Tortoise',
+    'Chicken',
+    'Human'
+  ]);
+});
+
+test('homology groups expose a full comparative map', () => {
+  assert.ok(homologyGroups.length >= 5);
+  assert.ok(
+    homologyGroups.every(
+      (group) =>
+        group.label &&
+        group.anchor &&
+        group.inference &&
+        group.map?.fish &&
+        group.map?.amphibian &&
+        group.map?.tortoise &&
+        group.map?.chicken &&
+        group.map?.human
+    )
+  );
+});
+
+test('dataset releases describe species scope, assay, and scale', () => {
+  assert.ok(
+    datasetReleases.every(
+      (dataset) => dataset.id && dataset.speciesScope && dataset.assays && dataset.cells && dataset.structure
+    )
+  );
+});
+
+test('site metadata identifies the lungevo workspace', () => {
+  assert.equal(siteMeta.siteId, 'lungevo');
+  assert.equal(siteMeta.defaultTheme, 'lungevo');
 });
 
 test('provenance history is chronological', () => {
-  const years = provenanceHistory.map((event) => Number(event.slice(0, 4)));
-  const sorted = [...years].sort((a, b) => a - b);
-  assert.deepEqual(years, sorted);
-});
-
-test('site summaries expose deterministic scope stats', () => {
-  assert.equal(siteSummaries.length, 3);
-  assert.ok(siteSummaries.every((row) => row.site && row.scope && Number.isInteger(row.records) && row.records > 0));
-});
-
-test('recent publications include doi-like identifiers and years', () => {
-  assert.ok(recentPublications.every((paper) => paper.doi.startsWith('10.') && Number.isInteger(paper.year)));
-});
-
-test('detail record includes minimum scientific context fields', () => {
-  assert.ok(detailRecord.id && detailRecord.name && detailRecord.organism);
-  assert.ok(Number.isInteger(detailRecord.sequenceLength));
+  const dates = provenanceHistory.map((event) => event.slice(0, 10));
+  const sorted = [...dates].sort();
+  assert.deepEqual(dates, sorted);
 });
 
 test('data versioning metadata is present for reproducibility', () => {
   assert.match(DATA_VERSION, /^\d{4}-\d{2}-\d{2}\./);
-  assert.equal(DETERMINISTIC_SEED, 20260307);
+  assert.equal(DETERMINISTIC_SEED, 20260403);
 });
