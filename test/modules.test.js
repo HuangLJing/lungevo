@@ -17,6 +17,7 @@ test('home page includes the core lungevo MVP modules', () => {
     'LE-PROGRAM-001',
     'LE-ORTHO-001',
     'LE-DATASET-001',
+    'LE-BRIDGE-001',
     'LE-PORTFOLIO-001'
   ];
 
@@ -26,7 +27,9 @@ test('home page includes the core lungevo MVP modules', () => {
 
   assert.match(html, /Lung Evolution Atlas/);
   assert.match(html, /fish to amphibians, tortoise, chicken, and human/i);
+  assert.match(html, /Four Lung Database Bundle/);
   assert.match(html, /Open homology map/);
+  assert.match(html, /https:\/\/chichaumiao-openclaw\.github\.io\/lungdev\/#atlas/);
 });
 
 test('orthologs page exposes searchable ortholog marker UI', () => {
@@ -42,6 +45,7 @@ test('datasets page includes evidence and provenance rails', () => {
   const html = renderDatasetsPage();
 
   assert.match(html, /LE-EVIDENCE-001/);
+  assert.match(html, /LE-BRIDGE-001/);
   assert.match(html, /Comparative dataset release table/);
   assert.match(html, /Teleost swim bladder epithelial reference/);
   assert.match(html, /<table class="data-table">/);
@@ -60,6 +64,7 @@ test('species page centers on the five-species comparative backbone', () => {
   assert.match(html, /Tortoise/);
   assert.match(html, /Chicken/);
   assert.match(html, /Human/);
+  assert.match(html, /Follow complementary routes across the four lung databases/);
 });
 
 test('programs page presents conserved and divergent comparison logic', () => {

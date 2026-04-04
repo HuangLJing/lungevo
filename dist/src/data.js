@@ -5,6 +5,8 @@ export const siteMeta = {
   siteId: 'lungevo',
   label: 'lungevo',
   title: 'Lung Evolution Atlas',
+  githubPagesUrl: 'https://chichaumiao-openclaw.github.io/lungevo/',
+  customDomain: 'lungevo.gznl.org',
   strapline:
     'A database of lung evolution from fish to amphibians, tortoise, chicken, and human, revealing conserved and divergent respiratory cell programs.',
   heroIntro:
@@ -23,28 +25,36 @@ export const databasePortfolio = [
     id: 'lungdev',
     label: 'lungdev',
     axis: 'Development',
-    status: 'Implemented MVP',
+    status: 'Integrated MVP',
+    url: 'https://chichaumiao-openclaw.github.io/lungdev/',
+    customDomain: 'lungdev.gznl.org',
     summary: 'Stage-resolved developmental atlas from early fetal lung to mature adulthood.'
   },
   {
     id: 'lunginf',
-    label: 'lungInf',
+    label: 'lunginf',
     axis: 'Infection / inflammation',
-    status: 'Architecture scoped',
+    status: 'Integrated MVP',
+    url: 'https://chichaumiao-openclaw.github.io/lunginf/',
+    customDomain: 'lunginf.gznl.org',
     summary: 'Host response, pathogen-specific remodeling, and injury-repair programs.'
   },
   {
     id: 'lungcancer',
     label: 'lungcancer',
     axis: 'Cancer',
-    status: 'Architecture scoped',
+    status: 'Integrated MVP',
+    url: 'https://chichaumiao-openclaw.github.io/lungcancer/',
+    customDomain: 'lungcancer.gznl.org',
     summary: 'Malignant ecosystems, microenvironment remodeling, and clinical heterogeneity.'
   },
   {
     id: 'lungevo',
     label: 'lungevo',
     axis: 'Evolution',
-    status: 'Active prototype',
+    status: 'Integrated MVP',
+    url: 'https://chichaumiao-openclaw.github.io/lungevo/',
+    customDomain: 'lungevo.gznl.org',
     summary: 'Cross-species respiratory programs, homology, and lineage innovation.'
   }
 ];
@@ -487,10 +497,110 @@ export const routeCopy = {
   }
 };
 
+export const bundleCrossLinks = {
+  home: [
+    {
+      siteId: 'lungdev',
+      route: 'atlas',
+      title: 'Compare species anchors with the human developmental atlas',
+      summary: 'Use developmental stage structure to separate vertebrate conservation from human maturation-specific programs.'
+    },
+    {
+      siteId: 'lunginf',
+      route: 'signals',
+      title: 'Check conserved respiratory programs against inflammatory signaling',
+      summary: 'Move into infection signal modules to see whether defense and repair genes overlap with comparative respiratory programs.'
+    },
+    {
+      siteId: 'lungcancer',
+      route: 'biomarkers',
+      title: 'Compare conserved respiratory programs with tumor biomarkers',
+      summary: 'Use lung cancer biomarkers to ask which malignant programs reuse broader respiratory lineage signals.'
+    }
+  ],
+  species: [
+    {
+      siteId: 'lungdev',
+      route: 'atlas',
+      title: 'Compare species UMAP views with the human developmental atlas',
+      summary: 'Use developmental stage views to keep temporal maturation visible while reading the comparative species backbone.'
+    },
+    {
+      siteId: 'lunginf',
+      route: 'conditions',
+      title: 'Contrast comparative species anchors with infected lung conditions',
+      summary: 'Move from species-centered comparison into healthy-versus-infected condition analysis.'
+    }
+  ],
+  programs: [
+    {
+      siteId: 'lungdev',
+      route: 'lineages',
+      title: 'Compare conserved programs with developmental trajectories',
+      summary: 'Use lineage stories to ask whether comparative programs map onto specific maturation transitions.'
+    },
+    {
+      siteId: 'lungcancer',
+      route: 'biomarkers',
+      title: 'Check conserved programs against tumor ecosystem biomarkers',
+      summary: 'Use biomarker search to compare retained respiratory programs with malignant and microenvironment signatures.'
+    }
+  ],
+  orthologs: [
+    {
+      siteId: 'lungdev',
+      route: 'markers',
+      title: 'Compare ortholog markers with developmental marker genes',
+      summary: 'Use developmental marker search to test which ortholog anchors remain interpretable in stage-resolved human lung data.'
+    },
+    {
+      siteId: 'lunginf',
+      route: 'signals',
+      title: 'Compare ortholog markers with infection-linked signal genes',
+      summary: 'Move to the infection signal workspace to check whether defense and injury genes stay comparable across species.'
+    }
+  ],
+  datasets: [
+    {
+      siteId: 'lungdev',
+      route: 'datasets',
+      title: 'Inspect the development release table',
+      summary: 'Compare comparative species releases against stage-resolved human development provenance.'
+    },
+    {
+      siteId: 'lunginf',
+      route: 'datasets',
+      title: 'Inspect the infection release table',
+      summary: 'Use the infection dataset route to contrast condition-based release framing with species-based comparative releases.'
+    }
+  ],
+  about: [
+    {
+      siteId: 'lungdev',
+      route: 'home',
+      title: 'See how development keeps temporal order primary',
+      summary: 'The development portal is organized around stage progression and lineage emergence rather than homolog mapping.'
+    },
+    {
+      siteId: 'lunginf',
+      route: 'home',
+      title: 'See how infection keeps host response and disease context primary',
+      summary: 'The infection portal reads lung biology through pathogen class, inflammatory state, and tissue repair rather than clade position.'
+    },
+    {
+      siteId: 'lungcancer',
+      route: 'home',
+      title: 'See how cancer keeps malignant ecosystems and clinical heterogeneity primary',
+      summary: 'The cancer portal uses subtype, treatment, and microenvironment context instead of species anchors and homolog confidence.'
+    }
+  ]
+};
+
 export const launchChecklist = [
   'Route-complete MVP across home, species, programs, orthologs, datasets, and about',
   'Homology-first homepage narrative tied to the five-species comparative chain',
   'Ortholog marker spotlight and searchable comparative catalog',
   'Comparative dataset table with provenance and homolog-assumption notes',
+  'Cross-linked bundle metadata, mobile nav shell, and custom-domain deployment wiring',
   'Build and regression checks updated for lungevo'
 ];

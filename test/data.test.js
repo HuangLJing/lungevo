@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   DATA_VERSION,
   DETERMINISTIC_SEED,
+  bundleCrossLinks,
   databasePortfolio,
   datasetReleases,
   homologyGroups,
@@ -17,6 +18,11 @@ test('portfolio exposes the four orthogonal lung database axes', () => {
   assert.deepEqual(
     databasePortfolio.map((site) => site.id),
     ['lungdev', 'lunginf', 'lungcancer', 'lungevo']
+  );
+  assert.ok(
+    databasePortfolio.every(
+      (site) => /^https:\/\/chichaumiao-openclaw\.github\.io\/lung/.test(site.url) && /\.gznl\.org$/.test(site.customDomain)
+    )
   );
 });
 
@@ -67,6 +73,14 @@ test('dataset releases describe species scope, assay, and scale', () => {
 test('site metadata identifies the lungevo workspace', () => {
   assert.equal(siteMeta.siteId, 'lungevo');
   assert.equal(siteMeta.defaultTheme, 'lungevo');
+  assert.equal(siteMeta.githubPagesUrl, 'https://chichaumiao-openclaw.github.io/lungevo/');
+  assert.equal(siteMeta.customDomain, 'lungevo.gznl.org');
+});
+
+test('bundle cross-links cover the route-level evolution entry points', () => {
+  assert.deepEqual(Object.keys(bundleCrossLinks), ['home', 'species', 'programs', 'orthologs', 'datasets', 'about']);
+  assert.ok(bundleCrossLinks.species.some((link) => link.siteId === 'lungdev' && link.route === 'atlas'));
+  assert.ok(bundleCrossLinks.orthologs.some((link) => link.siteId === 'lunginf' && link.route === 'signals'));
 });
 
 test('provenance history is chronological', () => {
