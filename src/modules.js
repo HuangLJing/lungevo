@@ -135,15 +135,18 @@ export function renderHeroSection() {
   </section>`;
 }
 
-export function renderSpeciesSection() {
+export function renderSpeciesSection(options = {}) {
+  const compact = Boolean(options.compact);
+  const visibleSpecies = compact ? speciesBackbone.slice(0, 5) : speciesBackbone;
+
   return `<section class="section-block" id="LE-SPECIES-001">
     ${renderSectionHead(
       'Species backbone',
-      'A five-species comparative scaffold from fish to human',
-      'Each species card anchors a specific respiratory structure, comparative interpretation, and evolutionary question.'
+      'A six-species comparative scaffold from lungfish to human',
+      'Each stage card anchors a distinct developmental question, dominant compartments, and biological emphasis.'
     )}
     <div class="species-grid">
-      ${speciesBackbone
+      ${visibleSpecies
         .map(
           (species) => `<article class="species-card card">
             <div class="stage-meta">
@@ -152,17 +155,43 @@ export function renderSpeciesSection() {
             </div>
             <h3>${species.label}</h3>
             <p class="stage-headline">${species.structure}</p>
-            <p>${species.summary}</p>
+
+            <p class="stage-section-header">Biological Emphasis</p>
+            <p class="bio-emphasis">${species.summary}</p>
+
+            <button class="stage-inline-expand" data-target="other-events-${species.id}" aria-expanded="false">
+              Other Events <span class="expand-arrow">&#9654;</span>
+            </button>
+            <div class="stage-expand-content" id="other-events-${species.id}">${species.otherEvents || ''}</div>
+
+            <p class="stage-section-header">Dominant Compartments</p>
             ${renderChipList(species.traits)}
-            <p class="stage-question">${species.question}</p>
+
+            <button class="stage-inline-expand" data-target="cell-interactions-${species.id}" aria-expanded="false">
+              Cell-Cell Interactions <span class="expand-arrow">&#9654;</span>
+            </button>
+            <div class="stage-expand-content" id="cell-interactions-${species.id}">${species.cellInteractions || ''}</div>
+
+            <p class="stage-section-header">RESEARCH Question</p>
+            <p class="bio-emphasis">${species.question}</p>
+
+            <button class="stage-inline-expand" data-target="more-questions-${species.id}" aria-expanded="false">
+              More Questions <span class="expand-arrow">&#9654;</span>
+            </button>
+            <div class="stage-expand-content" id="more-questions-${species.id}">${species.moreQuestions || ''}</div>
           </article>`
         )
         .join('')}
     </div>
+    ${
+      compact
+        ? `<div class="section-action"><button type="button" class="ghost" data-route="species">Inspect full species explorer</button></div>`
+        : ''
+    }
   </section>`;
 }
 
-export function renderSpeciesViewerSection(selectedSpecies = 'fish', mode = 'light') {
+export function renderSpeciesViewerSection(selectedSpecies = 'human', mode = 'light') {
   const viewerUrl = viewerUrlForConfig(selectedSpecies, mode);
 
   return `<section class="section-block" id="LE-UMAP-001">
@@ -204,7 +233,7 @@ export function renderHomologySection(options = {}) {
       <div class="table-card-head">
         <div>
           <h3>Cross-species cell-state homology map</h3>
-          <p>Five backbone species are compared across the current prototype homolog groups.</p>
+          <p>Five backbone species are compared across the current homolog groups.</p>
         </div>
         <div class="homology-legend">
           ${homologyLegend
@@ -331,13 +360,13 @@ export function renderDatasetSection(options = {}) {
     ${renderSectionHead(
       'Datasets and releases',
       'Comparative releases anchored to explicit species and structure scope',
-      'Each release row states the species anchor, respiratory structure, assay footprint, and current prototype homolog confidence framing.'
+      'Cross-species single-cell atlas tracking evolutionary conservation and divergence in lung cell fates.'
     )}
     <article class="card data-table-card">
       <div class="table-card-head">
         <div>
           <h3>Comparative dataset release table</h3>
-          <p>${compact ? `Showing ${visibleDatasets.length} of ${datasetReleases.length} current prototype releases.` : `Showing all ${datasetReleases.length} current prototype releases.`}</p>
+          <p>${compact ? `Showing ${visibleDatasets.length} of ${datasetReleases.length} current releases.` : `Showing all ${datasetReleases.length} current releases.`}</p>
         </div>
       </div>
       <div class="table-container">
@@ -345,10 +374,7 @@ export function renderDatasetSection(options = {}) {
           <thead>
             <tr>
               <th>ID</th>
-              <th>Dataset</th>
               <th>Species</th>
-              <th>Structure</th>
-              <th>Cells</th>
               <th>Assays</th>
               <th>Status</th>
               <th>Notes</th>
@@ -357,12 +383,9 @@ export function renderDatasetSection(options = {}) {
           <tbody>
             ${visibleDatasets
               .map(
-                (dataset) => `<tr>
-                  <td>${dataset.id}</td>
-                  <td><strong>${dataset.title}</strong></td>
+                (dataset) => `<tr${dataset.url ? ` class="dataset-row" data-href="${dataset.url}"` : ''}>
+                  <td>${dataset.url ? `<a href="${dataset.url}">${dataset.id}</a>` : dataset.id}</td>
                   <td>${dataset.speciesScope}</td>
-                  <td>${dataset.structure}</td>
-                  <td>${dataset.cells}</td>
                   <td>${dataset.assays}</td>
                   <td><span class="table-status">${dataset.status}</span></td>
                   <td>${dataset.note}</td>
@@ -386,7 +409,7 @@ export function renderEvidenceSection() {
     ${renderSectionHead(
       'Evidence and provenance',
       'Make comparative assumptions explicit before broader phylogenetic expansion',
-      'The current prototype favors transparent homolog reasoning, route logic, and species coverage over synthetic completeness.'
+      'The current approach favors transparent homolog reasoning, route logic, and species coverage over synthetic completeness.'
     )}
     <div class="evidence-grid">
       <article class="card">
@@ -485,7 +508,7 @@ export function renderPageBanner(routeId) {
 export function renderHomePage() {
   return `<main class="page-shell page-home">
     ${renderHeroSection()}
-    ${renderSpeciesSection()}
+    ${renderSpeciesSection({ compact: true })}
     ${renderHomologySection({ compact: true })}
     ${renderProgramSection({ compact: true })}
     ${renderOrthologSection({ compact: true })}
@@ -495,7 +518,7 @@ export function renderHomePage() {
   </main>`;
 }
 
-export function renderSpeciesPage(selectedSpecies = 'fish', mode = 'light') {
+export function renderSpeciesPage(selectedSpecies = 'human', mode = 'light') {
   return `<main class="page-shell">
     ${renderPageBanner('species')}
     ${renderSpeciesViewerSection(selectedSpecies, mode)}
@@ -557,6 +580,69 @@ export function renderDatasetsPage() {
     ${renderDatasetSection()}
     ${renderEvidenceSection()}
     ${renderBundleBridgeSection('datasets')}
+  </main>`;
+}
+
+export function renderDatasetDetailPage(datasetId) {
+  const dataset = datasetReleases.find((d) => d.id === datasetId);
+
+  if (!dataset) {
+    return `<main class="page-shell">
+      <section class="page-banner card">
+        <p class="eyebrow">Dataset not found</p>
+        <h1>Unknown Dataset</h1>
+        <p>The requested dataset ID "${datasetId}" could not be found.</p>
+      </section>
+    </main>`;
+  }
+
+  return `<main class="page-shell dataset-detail-shell" style="width:min(1600px,calc(100% - 16px));margin:0 auto;padding:28px 8px 48px;">
+    <section class="page-banner card dataset-detail-banner">
+      <p class="eyebrow">CROSS-SPECIES · ${datasetId}</p>
+      <h1>Comparative Lung Evolution Dataset</h1>
+      <p>${dataset.note}</p>
+    </section>
+
+    <section class="section-block">
+      <article class="card data-download-card">
+        <div class="download-card-wrapper">
+          <div class="download-table-controls">
+            <input
+              type="text"
+              class="download-search-input"
+              data-download-search
+              placeholder="Search across all columns..."
+              aria-label="Search dataset table"
+            />
+            <button type="button" class="ghost download-reset-btn" data-download-reset>Reset all filters</button>
+          </div>
+          <div class="table-container">
+            <table class="data-table download-table" data-download-table>
+              <thead>
+                <tr>
+                  <th>NUMBER <input type="text" class="col-filter-input" placeholder="Filter..." data-col-filter="0"></th>
+                  <th>SPECIES <input type="text" class="col-filter-input" placeholder="Filter..." data-col-filter="1"></th>
+                  <th>ATLAS <input type="text" class="col-filter-input" placeholder="Filter..." data-col-filter="2"></th>
+                  <th>TISSUE <input type="text" class="col-filter-input" placeholder="Filter..." data-col-filter="3"></th>
+                  <th>STATUS <input type="text" class="col-filter-input" placeholder="Filter..." data-col-filter="4"></th>
+                  <th>PLATFORM <input type="text" class="col-filter-input" placeholder="Filter..." data-col-filter="5"></th>
+                  <th>SEQ-TYPE <input type="text" class="col-filter-input" placeholder="Filter..." data-col-filter="6"></th>
+                  <th>YEAR <input type="text" class="col-filter-input" placeholder="Filter..." data-col-filter="7"></th>
+                  <th>ACCESSION <input type="text" class="col-filter-input" placeholder="Filter..." data-col-filter="8"></th>
+                  <th>LINK <input type="text" class="col-filter-input" placeholder="Filter..." data-col-filter="9"></th>
+                  <th>DATASETS <input type="text" class="col-filter-input" placeholder="Filter..." data-col-filter="10"></th>
+                  <th>DOI <input type="text" class="col-filter-input" placeholder="Filter..." data-col-filter="11"></th>
+                  <th>SHARE</th>
+                </tr>
+              </thead>
+              <tbody data-download-tbody>
+                <!-- Data populated by bindDownloadTableFilters -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+    </section>
   </main>`;
 }
 

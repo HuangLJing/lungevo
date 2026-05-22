@@ -11,3 +11,14 @@ export function routeFromHash(hashValue) {
   const withoutHash = hashValue.startsWith('#') ? hashValue.slice(1) : hashValue;
   return normalizeRoute(withoutHash);
 }
+
+// Dataset detail route: #datasets/LE-DS-001
+export function parseDatasetDetailRoute(hashValue) {
+  if (typeof hashValue !== 'string' || hashValue.length === 0) return null;
+  const withoutHash = hashValue.startsWith('#') ? hashValue.slice(1) : hashValue;
+  const match = withoutHash.match(/^datasets\/(LE-DS-\d+)$/i);
+  if (match) {
+    return { route: 'dataset-detail', datasetId: match[1].toUpperCase() };
+  }
+  return null;
+}

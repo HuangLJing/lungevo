@@ -2,6 +2,7 @@ import { cssVarsFor } from './theme.js';
 import {
   renderAboutPage,
   renderDatasetsPage,
+  renderDatasetDetailPage,
   renderHomePage,
   renderOrthologsPage,
   renderProgramsPage,
@@ -9,9 +10,19 @@ import {
   initOrthologSearch
 } from './modules.js';
 import { databasePortfolio, navigationItems, siteMeta, speciesBackbone } from './data.js';
-import { normalizeRoute, routeFromHash } from './router.js';
+import { normalizeRoute, routeFromHash, parseDatasetDetailRoute } from './router.js';
+import { lungevoDownloadRows, lungevoColumnConfig } from './lungevo_download_data.js';
 
 let route = routeFromHash(window.location.hash);
+let datasetDetailId = null;
+// Check for dataset detail route on initial load
+(function initRoute() {
+  const detail = parseDatasetDetailRoute(window.location.hash);
+  if (detail) {
+    datasetDetailId = detail.datasetId;
+    route = 'datasets';
+  }
+})();
 let mode = 'light';
 let viewerSpecies = speciesBackbone[0].id;
 let mobileNavOpen = false;
@@ -177,6 +188,7 @@ function renderFooter() {
 }
 
 function pageFor(name) {
+  if (datasetDetailId) return renderDatasetDetailPage(datasetDetailId);
   const safeRoute = normalizeRoute(name);
   if (safeRoute === 'species') return renderSpeciesPage(viewerSpecies, mode);
   if (safeRoute === 'programs') return renderProgramsPage();
@@ -199,6 +211,16 @@ function bindNavigation() {
 
       route = nextRoute;
       window.location.hash = route;
+    });
+  });
+}
+
+function bindDatasetRows() {
+  document.querySelectorAll('[data-href]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      const href = el.getAttribute('data-href');
+      window.location.hash = href.replace('./#', '');
     });
   });
 }
@@ -230,20 +252,106 @@ function bindMenuToggle() {
   });
 }
 
+function bindExpandDrawers() {
+  document.querySelectorAll('.stage-inline-expand').forEach((button) => {
+    button.addEventListener('click', () => {
+      const targetId = button.getAttribute('data-target');
+      const target = document.getElementById(targetId);
+      const isExpanded = button.getAttribute('aria-expanded') === 'true';
+      if (isExpanded) {
+        button.setAttribute('aria-expanded', 'false');
+        target?.classList.remove('show');
+      } else {
+        button.setAttribute('aria-expanded', 'true');
+        target?.classList.add('show');
+      }
+    });
+  });
+}
+
+function bindDownloadTableFilters() {
+  const searchInput = document.querySelector('[data-download-search]');
+  const resetBtn = document.querySelector('[data-download-reset]');
+  const filterInputs = document.querySelectorAll('[data-col-filter]');
+  const tbody = document.querySelector('[data-download-tbody]');
+  const table = document.querySelector('[data-download-table]');
+
+  if (!searchInput || !tbody || !table) return;
+
+  function renderCell(row, col) {
+    const val = row[col.key] != null ? String(row[col.key]) : '';
+    if (col.type === 'link') {
+      return val ? `<a href="${val}" target="_blank" rel="noopener noreferrer">link</a>` : '—';
+    }
+    if (col.type === 'doi') {
+      return val ? `<a href="https://doi.org/${val}" target="_blank" rel="noopener noreferrer">${val}</a>` : '—';
+    }
+    if (col.type === 'download') {
+      return val ? `<a href="${val}" target="_blank" rel="noopener noreferrer" class="download-link-btn">Download</a>` : '—';
+    }
+    return val;
+  }
+
+  tbody.innerHTML = lungevoDownloadRows
+    .map((r) => `<tr>${lungevoColumnConfig.map((col) => `<td>${renderCell(r, col)}</td>`).join('')}</tr>`)
+    .join('');
+
+  function applyFilters() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const colFilters = Array.from(filterInputs).map((input) => input.value.toLowerCase());
+    const tableRows = tbody.querySelectorAll('tr');
+
+    tableRows.forEach((row) => {
+      const cells = row.querySelectorAll('td');
+      if (cells.length === 0) return;
+
+      let matchesSearch = true;
+      if (searchTerm) {
+        matchesSearch = Array.from(cells).some((cell) => cell.textContent.toLowerCase().includes(searchTerm));
+      }
+
+      let matchesColFilters = true;
+      if (colFilters.some((f) => f)) {
+        matchesColFilters = colFilters.every((filter, i) => {
+          if (!filter) return true;
+          const cellIndex = i < cells.length ? i : -1;
+          if (cellIndex === -1) return true;
+          return cells[cellIndex].textContent.toLowerCase().includes(filter);
+        });
+      }
+
+      row.style.display = matchesSearch && matchesColFilters ? '' : 'none';
+    });
+  }
+
+  searchInput.addEventListener('input', applyFilters);
+  filterInputs.forEach((input) => { input.addEventListener('input', applyFilters); });
+  resetBtn?.addEventListener('click', () => {
+    searchInput.value = '';
+    filterInputs.forEach((input) => { input.value = ''; });
+    applyFilters();
+  });
+}
+
 function render(options = {}) {
   const { preserveScroll = false } = options;
   const previousScrollX = window.scrollX;
   const previousScrollY = window.scrollY;
 
   setTheme(mode);
-  document.title = `${siteMeta.label} | ${currentRouteLabel()}`;
+  document.title = datasetDetailId
+    ? `${siteMeta.label} | ${datasetDetailId}`
+    : `${siteMeta.label} | ${currentRouteLabel()}`;
   document.getElementById('app').innerHTML = `${renderHeader()}${pageFor(route)}${renderFooter()}`;
 
   bindNavigation();
   bindViewerMessages();
   bindModeToggle();
   bindMenuToggle();
+  bindExpandDrawers();
+  bindDatasetRows();
   initOrthologSearch();
+  bindDownloadTableFilters();
 
   if (preserveScroll) {
     requestAnimationFrame(() => window.scrollTo(previousScrollX, previousScrollY));
@@ -251,7 +359,14 @@ function render(options = {}) {
 }
 
 window.addEventListener('hashchange', () => {
-  route = routeFromHash(window.location.hash);
+  const detail = parseDatasetDetailRoute(window.location.hash);
+  if (detail) {
+    datasetDetailId = detail.datasetId;
+    route = 'datasets';
+  } else {
+    datasetDetailId = null;
+    route = routeFromHash(window.location.hash);
+  }
   mobileNavOpen = false;
   render();
 });

@@ -46,8 +46,8 @@ header p { margin-top: 6px; color: var(--viewer-muted); }
   font-weight: 600;
 }
 .dashboard-layout { margin-top: 14px; display: grid; grid-template-columns: 320px 1fr; gap: 14px; height: calc(100vh - 120px); }
-.panel { background: var(--viewer-panel); border: 1px solid var(--viewer-border); border-radius: 14px; padding: 12px; overflow: hidden; }
-.plot-panel { display: flex; flex-direction: column; }
+.panel { background: var(--viewer-panel); border: 1px solid var(--viewer-border); border-radius: 14px; padding: 12px; overflow-y: auto; }
+.plot-panel { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
 .plot-panel > div:last-child { flex: 1; min-height: 0; }
 .umap-canvas {
   width: 100%;
@@ -102,7 +102,180 @@ input, select {
   font-size: .8rem;
 }
 
+/* === Plot panel with cell type sidebar === */
+.plot-panel--with-sidebar {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 0;
+  overflow: hidden;
+}
+
+.plot-main {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.plot-main h3 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.plot-count {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--viewer-muted);
+}
+
+.source-note {
+  font-size: 0.82rem !important;
+  margin-bottom: 4px !important;
+  flex-shrink: 0;
+}
+
+.plot-main .umap-canvas {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  border: 1px solid var(--viewer-border);
+  border-radius: 8px;
+  background: var(--viewer-canvas);
+}
+
+/* === Cell type sidebar === */
+.cell-type-sidebar {
+  border-left: 1px solid var(--viewer-border);
+  padding: 10px 8px;
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--viewer-panel-soft) 60%, var(--viewer-panel));
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+
+.sidebar-header h4 {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--viewer-text);
+}
+
+.sidebar-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.sidebar-btn {
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--viewer-border);
+  background: var(--viewer-input);
+  color: var(--viewer-muted);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.sidebar-btn:hover {
+  background: var(--viewer-primary-soft);
+  color: var(--viewer-primary);
+}
+
+.sidebar-hint {
+  font-size: 0.7rem;
+  color: var(--viewer-muted);
+  margin: 0 0 8px;
+  flex-shrink: 0;
+}
+
+.cell-type-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.cell-type-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  color: var(--viewer-text);
+  text-align: left;
+  transition: background 0.12s, opacity 0.12s;
+  font-size: 0.78rem;
+}
+
+.cell-type-item:hover {
+  background: color-mix(in srgb, var(--viewer-primary) 12%, var(--viewer-panel));
+}
+
+.cell-type-item--hidden {
+  opacity: 0.38;
+}
+
+.cell-type-item--hidden .cell-type-swatch {
+  opacity: 0.5;
+}
+
+.cell-type-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.cell-type-name {
+  flex: 1;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.cell-type-count {
+  font-size: 0.72rem;
+  color: var(--viewer-muted);
+  white-space: nowrap;
+}
+
 @media (max-width: 960px) {
   .dashboard-layout { grid-template-columns: 1fr; height: auto; }
   .plot-panel { min-height: 460px; }
+  .plot-panel--with-sidebar {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+  .cell-type-sidebar {
+    border-left: none;
+    border-top: 1px solid var(--viewer-border);
+    max-height: 220px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px;
+  }
+  .cell-type-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+    overflow-y: visible;
+  }
+  .cell-type-item {
+    max-width: 160px;
+  }
 }

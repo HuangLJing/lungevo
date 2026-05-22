@@ -227,7 +227,7 @@ input {
 }
 
 main.page-shell {
-  width: min(1180px, calc(100% - 32px));
+  width: min(1600px, calc(100% - 32px));
   margin: 0 auto;
   padding: 28px 0 48px;
 }
@@ -358,7 +358,6 @@ main.page-shell {
   color: var(--textSecondary);
 }
 
-.species-grid,
 .program-grid,
 .portfolio-grid,
 .split-grid,
@@ -368,10 +367,19 @@ main.page-shell {
 }
 
 .species-grid {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
-.species-card,
+.species-card {
+  padding: 12px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 .program-card,
 .portfolio-card {
   padding: 18px;
@@ -523,7 +531,11 @@ main.page-shell {
   line-height: 1;
 }
 
-.species-card h3,
+.species-card h3 {
+  margin: 12px 0 6px;
+  font-size: 1.15rem;
+}
+
 .program-card h3,
 .portfolio-card h3 {
   margin: 16px 0 10px;
@@ -536,7 +548,6 @@ main.page-shell {
   font-weight: 700;
 }
 
-.stage-question,
 .lineage-insight,
 .marker-summary {
   color: var(--textSecondary);
@@ -723,7 +734,7 @@ main.page-shell {
 
 .data-table {
   width: 100%;
-  min-width: 920px;
+  min-width: 1400px;
   border-collapse: collapse;
 }
 
@@ -905,7 +916,8 @@ button.ghost {
   }
 
   .species-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-wrap: nowrap;
+    overflow-x: auto;
   }
 
   .species-umap-meta {
@@ -934,10 +946,13 @@ button.ghost {
   .portfolio-grid,
   .split-grid,
   .marker-results,
-  .species-grid,
   .timeline-ribbon,
   .metric-grid {
     grid-template-columns: 1fr;
+  }
+
+  .species-grid {
+    gap: 10px;
   }
 
   .hero-shell,
@@ -1246,5 +1261,282 @@ button.ghost {
   .black-footer-inner {
     padding-left: 16px;
     padding-right: 16px;
+  }
+}
+
+/* ── Species card section headers ── */
+.stage-section-header {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin: 12px 0 6px 0;
+}
+
+.bio-emphasis {
+  font-size: 0.82rem;
+  color: var(--textSecondary);
+  line-height: 1.6;
+  margin: 0 0 4px 0;
+}
+
+/* ── Inline expand drawers (reuse lungcancer/lunginf pattern) ── */
+.stage-inline-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: none;
+  border: none;
+  padding: 6px 0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.stage-inline-expand:hover {
+  color: var(--accentStrong);
+}
+
+.stage-inline-expand .expand-arrow {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stage-inline-expand[aria-expanded="true"] .expand-arrow {
+  transform: rotate(90deg);
+}
+
+.stage-expand-content {
+  display: none;
+  font-size: 0.82rem;
+  color: var(--textSecondary);
+  line-height: 1.6;
+  padding: 8px 0 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.stage-expand-content ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.stage-expand-content li {
+  margin-bottom: 6px;
+}
+
+.stage-expand-content.show {
+  display: block;
+}
+
+/* ── Data Download Card ── */
+.data-download-card {
+  padding: 0;
+  overflow: visible;
+}
+
+.download-card-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.download-table-controls {
+  padding: 18px 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+}
+
+.download-search-input {
+  flex: 1;
+  min-width: 240px;
+  border: 1px solid color-mix(in srgb, var(--border) 84%, transparent);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--surface) 90%, var(--backgroundStrong));
+  color: var(--textPrimary);
+  font-size: 0.9rem;
+}
+
+.download-search-input::placeholder {
+  color: var(--textSecondary);
+}
+
+.download-reset-btn {
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* ── Download Table ── */
+.download-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.download-table th,
+.download-table td {
+  padding: 10px 8px;
+  font-size: 0.78rem;
+  vertical-align: middle;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  border-right: 1px solid #e9ecef;
+}
+
+.download-table th:last-child,
+.download-table td:last-child {
+  border-right: none;
+}
+
+.download-table thead tr {
+  background: #fbfcfd;
+}
+
+.download-table th {
+  background: #fbfcfd;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  text-align: center;
+  padding: 12px 8px;
+  font-weight: 600;
+  color: var(--textPrimary);
+  letter-spacing: 0.02em;
+}
+
+.download-table th input {
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid #d1d8e0;
+  border-radius: 16px;
+  padding: 8px 12px;
+  font-size: 0.72rem;
+  background: var(--surface);
+  color: var(--textPrimary);
+  box-sizing: border-box;
+  height: 32px;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.download-table th input::placeholder {
+  color: #9aa5b1;
+  opacity: 1;
+  font-size: 0.7rem;
+}
+
+.download-table th input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primarySoft) 60%, transparent);
+}
+
+.download-link {
+  color: #0066cc;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.download-link:hover {
+  color: var(--primary);
+}
+
+.download-link-btn {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.download-link-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.data-download-card .table-container {
+  padding: 0;
+  max-height: 600px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.download-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--primarySoft) 30%, transparent);
+}
+
+.download-table tbody tr:nth-child(even) td {
+  background: #fafcfd;
+}
+
+/* ── LE-DS-001: 13-column download table — scoped overrides ── */
+.dataset-detail-banner + .section-block .download-table th:nth-child(1),
+.dataset-detail-banner + .section-block .download-table td:nth-child(1)  { width: 60px; }
+.dataset-detail-banner + .section-block .download-table th:nth-child(2),
+.dataset-detail-banner + .section-block .download-table td:nth-child(2)  { width: 130px; }
+.dataset-detail-banner + .section-block .download-table th:nth-child(3),
+.dataset-detail-banner + .section-block .download-table td:nth-child(3)  { width: 80px; }
+.dataset-detail-banner + .section-block .download-table th:nth-child(4),
+.dataset-detail-banner + .section-block .download-table td:nth-child(4)  { width: 80px; }
+.dataset-detail-banner + .section-block .download-table th:nth-child(5),
+.dataset-detail-banner + .section-block .download-table td:nth-child(5)  { width: 90px; }
+.dataset-detail-banner + .section-block .download-table th:nth-child(6),
+.dataset-detail-banner + .section-block .download-table td:nth-child(6)  { width: 90px; }
+.dataset-detail-banner + .section-block .download-table th:nth-child(7),
+.dataset-detail-banner + .section-block .download-table td:nth-child(7)  { width: 90px; }
+.dataset-detail-banner + .section-block .download-table th:nth-child(8),
+.dataset-detail-banner + .section-block .download-table td:nth-child(8)  { width: 60px; }
+.dataset-detail-banner + .section-block .download-table th:nth-child(9),
+.dataset-detail-banner + .section-block .download-table td:nth-child(9)  { width: 110px; }
+.dataset-detail-banner + .section-block .download-table th:nth-child(10),
+.dataset-detail-banner + .section-block .download-table td:nth-child(10) { width: 80px; }
+.dataset-detail-banner + .section-block .download-table th:nth-child(11),
+.dataset-detail-banner + .section-block .download-table td:nth-child(11) { width: 150px; }
+.dataset-detail-banner + .section-block .download-table th:nth-child(12),
+.dataset-detail-banner + .section-block .download-table td:nth-child(12) { width: 160px; }
+.dataset-detail-banner + .section-block .download-table th:nth-child(13),
+.dataset-detail-banner + .section-block .download-table td:nth-child(13) { width: 80px; text-align: center; }
+
+/* ── Dataset detail page: expand page-shell to 1600px + reduce side padding (match lunginf) ── */
+main.page-shell.dataset-detail-shell {
+  width: min(1600px, calc(100% - 16px)) !important;
+  padding: 28px 8px 48px !important;
+}
+
+/* ── Force all download page cards/containers to full width + reduce padding ── */
+.dataset-detail-shell .card,
+.dataset-detail-shell .table-container,
+.dataset-detail-shell .download-card-wrapper {
+  width: 100% !important;
+  max-width: none !important;
+}
+.dataset-detail-shell .table-container {
+  padding: 0 8px 22px !important;
+}
+.dataset-detail-shell .download-table-controls {
+  padding: 18px 12px !important;
+}
+
+/* Responsive: align breakpoint with lunginf (640px instead of 820px) */
+@media (max-width: 640px) {
+  main.page-shell {
+    width: min(100%, calc(100% - 16px));
+    padding-top: 18px;
+  }
+  main.page-shell.dataset-detail-shell {
+    width: min(100%, calc(100% - 16px)) !important;
+    padding: 18px 8px 32px !important;
   }
 }

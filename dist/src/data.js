@@ -8,13 +8,13 @@ export const siteMeta = {
   githubPagesUrl: 'https://chichaumiao-openclaw.github.io/lungevo/',
   customDomain: 'lungevo.gznl.org',
   strapline:
-    'A database of lung evolution from fish to amphibians, tortoise, chicken, and human, revealing conserved and divergent respiratory cell programs.',
+    'A comparative single-cell atlas of lung evolution across human, mouse, rhesus, chicken, xenopus, and lungfish — revealing conserved and divergent respiratory cell programs from sarcopterygian outgroups to mammalian endpoints.',
   heroIntro:
-    'Compare how respiratory structures and cell programs shift from swim bladder-like organs to sac-like lungs, septated reptilian lungs, avian parabronchi, and mammalian alveoli.',
+    'Compare how respiratory structures and cell programs shift from primitive dipnoan lungs in lungfish to amphibian sac-lungs, avian parabronchi, and mammalian alveoli — tracking which programs are ancient and which are lineage innovations.',
   mission:
     'Create a comparative evolutionary resource for studying conserved and divergent respiratory cell programs across vertebrate species.',
-  release: 'Prototype release 0.1',
-  coverage: 'Homology-first MVP across five vertebrate anchors',
+  release: 'Release 0.1',
+  coverage: 'Homology-first MVP across six vertebrate anchors',
   focus:
     'Homology mapping, conserved versus divergent programs, ortholog markers, and explicit comparative assumptions.',
   defaultTheme: 'lungevo'
@@ -61,7 +61,7 @@ export const databasePortfolio = [
 
 export const navigationItems = [
   { id: 'home', label: 'Home', kicker: 'Comparative program overview' },
-  { id: 'species', label: 'Species', kicker: 'Fish to human backbone' },
+  { id: 'species', label: 'Species', kicker: 'Human to lungfish backbone' },
   { id: 'programs', label: 'Programs', kicker: 'Conserved and divergent signals' },
   { id: 'orthologs', label: 'Orthologs', kicker: 'Homology map and marker search' },
   { id: 'datasets', label: 'Datasets', kicker: 'Comparative releases and provenance' },
@@ -71,45 +71,111 @@ export const navigationItems = [
 export const speciesBackbone = [
   {
     rank: 1,
-    id: 'fish',
-    label: 'Fish',
-    color: '#ef4444',
+    id: 'human',
+    label: 'Human',
+    color: '#3b82f6',
     ink: '#ffffff',
-    clade: 'Teleost anchor',
-    structure: 'Swim bladder-related respiratory organ',
-    headline: 'Aquatic buoyancy organs frame the earliest comparative anchor',
+    clade: 'Mammal anchor',
+    structure: 'Alveolar lung',
+    headline: 'Human lungs define the mammalian endpoint for alveolar specialization',
     summary:
-      'Fish provide the outgroup for respiratory epithelial logic and help separate ancestral gas-interface programs from later terrestrial lung innovations.',
-    traits: ['Aquatic setting', 'Gas-bladder epithelium', 'Early epithelial specification'],
-    question: 'Which respiratory epithelial programs predate terrestrial lungs?'
+      'Human provides the primary reference for mammalian alveolar architecture, surfactant programs, and complex immune-stromal residency in mature lung tissue. As the best-annotated vertebrate lung system, it anchors the rightmost position of the comparative backbone.',
+    traits: ['Mammal reference', 'Alveoli', 'Surfactant programs', 'Complex immune residency'],
+    question: 'Which mammalian programs are true innovations rather than conserved vertebrate modules carried forward?',
+    otherEvents: `<ul>
+      <li>Foregut endoderm specification: NKX2-1+ respiratory progenitors emerge from the ventral foregut at ~4 weeks post-conception, patterned by BMP, FGF, and Wnt signaling gradients</li>
+      <li>Branching morphogenesis: ~23 generations of airway branching generate the bronchial tree; governed by FGF10/FGFR2 and SHH signaling in the mesenchyme</li>
+      <li>Pseudoglandular-to-canalicular transition (5-16 weeks): formation of pre-acinar vessels and early respiratory bronchiole precursors</li>
+      <li>Saccular phase (24-38 weeks): terminal saccules expand; surfactant protein synthesis (SFTPA/B/C/D) increases dramatically</li>
+      <li>Alveolarization (36 weeks-childhood): secondary crest formation divides saccules into mature alveoli; AT1 and AT2 cells differentiate from bipotent progenitors</li>
+      <li>Vasculogenesis: lung-specific capillaries form via angiogenesis guided by VEGF signaling; alveolar capillary network remodels postnatally</li>
+    </ul>`,
+    cellInteractions: `<ul>
+      <li>Epithelial-mesenchymal cross-talk: FGF10 from mesenchyme binds FGFR2 on epithelium to sustain branching; SHH from epithelium reciprocally patterns mesenchyme</li>
+      <li>Endothelial-epithelial crosstalk: capillaries and alveolar epithelium develop in coordinated fashion; loss of pulmonary vasculature prevents alveolarization</li>
+      <li>Immune-epithelial interactions: fetal lung contains macrophages and innate lymphoid cells that regulate branching and suppress inflammation</li>
+      <li>Airway-neural cross-talk: cholinergic innervation promotes airway smooth muscle differentiation; denervation disrupts branching</li>
+      <li>Ectoderm-endoderm patterning: Shh from foregut endoderm patterns adjacent mesoderm; FGF from lateral plate mesoderm specifies respiratory fate</li>
+    </ul>`,
+    moreQuestions: `<ul>
+      <li>What is the precise gene regulatory network that initiates NKX2-1+ respiratory fate in the early human foregut, and how does it compare to mouse?</li>
+      <li>How do human AT1 and AT2 cells achieve their distinct identities, and why do rodent models fail to fully recapitulate human AT1 cell biology?</li>
+      <li>What environmental and mechanical signals (breathing-like fluid flow, stretch) drive alveolarization in the saccular stage?</li>
+      <li>Can human fetal lung organoid systems faithfully model the earliest stages of respiratory specification for disease modeling?</li>
+      <li>How does the immune landscape of the developing human lung establish tolerance versus preparedness for postnatal pathogens?</li>
+    </ul>`
   },
   {
     rank: 2,
-    id: 'amphibian',
-    label: 'Amphibian',
-    color: '#f97316',
+    id: 'mouse',
+    label: 'Mouse',
+    color: '#6366f1',
     ink: '#ffffff',
-    clade: 'Tetrapod transition',
-    structure: 'Simple sac-like lungs',
-    headline: 'Tetrapod sac lungs mark the transition to air-breathing tissues',
+    clade: 'Mammalian model',
+    structure: 'Alveolar lung',
+    headline: 'Mouse lungs provide the mammalian model anchor for experimental perturbation',
     summary:
-      'Amphibians capture the early terrestrial lung condition, with broad sac-like respiratory compartments and relatively simple structural subdivision.',
-    traits: ['Terrestrial transition', 'Sac-like lung', 'Early septation logic'],
-    question: 'Which lung cell states appear with the first terrestrial respiratory organs?'
+      'Mouse offers the primary experimental model for mammalian lung biology, enabling genetic manipulation, disease modeling, and developmental trajectory analysis. Core mammalian programs including alveolar architecture and surfactant systems are well conserved, though differences in airway branching and immune proportions exist.',
+    traits: ['Genetic model', 'Perturbation access', 'Alveolar architecture', 'Mammalian program fidelity'],
+    question: 'How well do mouse alveolar and immune programs mirror human counterparts, and where do model-specific divergences matter?',
+    otherEvents: `<ul>
+      <li>Respiratory specification (E9.0-E9.5): Nkx2.1+ ventral foregut endoderm emerges; Wnt and BMP gradients establish dorsal-ventral polarity</li>
+      <li>Primary bud formation (E9.5-E12.5): three primary lung buds form; branching morphogenesis initiates; ~400 branch points generate the airway tree</li>
+      <li>Pseudoglandular stage (E12.5-E16.5): progressive distal branching; early vascular plexus formation; first surfactant protein expression</li>
+      <li>Canalicular stage (E16.5-E17.5): terminal bronchioles form; alveolar precursors appear; vascular remodeling accelerates</li>
+      <li>Saccular/alveolar stage (E17.5-P30): alveolar ducts and saccules form; secondary septa create alveoli; alveolar type 1 and type 2 cells differentiate</li>
+      <li>Postnatal alveolarization (P1-P30): bulk alveolar formation occurs postnatally; ~95% of alveoli form after birth in mice</li>
+    </ul>`,
+    cellInteractions: `<ul>
+      <li>FGF10-FGFR2B epithelial-mesenchymal loop: FGF10 from distal mesenchyme chemotactically attracts FGFR2B+ epithelial tip cells; epithelial FGF signaling reciprocates to maintain mesenchymal Fgf10 expression</li>
+      <li>SHH-WNT cross-regulation: SHH from epithelium suppresses Gli1+ mesenchymal cells; SHH loss expands Fgf10+ mesenchyme and disrupts branching</li>
+      <li>Endothelial-epithelial coordination: tip endothelial cells guide alveolar septation; alveolar capillaries arise from vein-derived progenitors</li>
+      <li>Mesenchymal niche signaling: Gli1+, Pdgfra+, and Foxf1+ mesenchymal lineages each provide distinct signals to epithelial progenitors</li>
+      <li>AT1-AT2 crosstalk: emerging evidence that AT1 and AT2 cells communicate via secreted ligands to coordinate surfactant homeostasis and gas exchange</li>
+    </ul>`,
+    moreQuestions: `<ul>
+      <li>Does alveolar formation follow a dedicated bipotent progenitor model (AT1/AT2 common precursor) or a multi-potent lineage hierarchy?</li>
+      <li>Why do 95% of mouse alveoli form postnatally, and what distinct mechanisms govern postnatal versus prenatal alveolarization?</li>
+      <li>How is the timing of branching morphogenesis termination determined — is it cell-intrinsic or mechanically regulated by lung inflation?</li>
+      <li>Can we identify mouse-specific versus conserved components of the lung developmental program to understand human-relevant biology?</li>
+      <li>What defines the distal tip stem cell niche, and why does it fail to regenerate in idiopathic pulmonary fibrosis?</li>
+    </ul>`
   },
   {
     rank: 3,
-    id: 'tortoise',
-    label: 'Tortoise',
-    color: '#facc15',
-    ink: '#1f2937',
-    clade: 'Reptile anchor',
-    structure: 'Septated faveolar lung',
-    headline: 'Reptilian partitioning expands structural complexity without avian flow-through design',
+    id: 'rhesus',
+    label: 'Rhesus',
+    color: '#8b5cf6',
+    ink: '#ffffff',
+    clade: 'Non-human primate',
+    structure: 'Alveolar lung',
+    headline: 'Rhesus fills the primate gap between rodent models and human reference',
     summary:
-      'Tortoise acts as the reptilian anchor for compartmentalization, mesenchymal support, and epithelial diversification before avian and mammalian specializations split further.',
-    traits: ['Reptile representative', 'Faveolar architecture', 'Septated support stroma'],
-    question: 'What structural and stromal programs become more partitioned in reptilian lungs?'
+      'Rhesus macaque shares a recent common ancestor with human, making it the closest non-human reference for primate lung evolution. Diverging ~25–30 million years ago, it provides critical context for separating human-specific programs from broader mammalian conservation.',
+    traits: ['Primate proximity', 'Closest to human non-human model', 'Shared immune architecture', 'Evolutionary bridging'],
+    question: 'Which human lung programs emerged after the human-rhesus split versus those retained from the common primate ancestor?',
+    otherEvents: `<ul>
+      <li>Respiratory fate specification (early gestation): NKX2-1+ ventral foregut formation parallels human and mouse in timing and molecular markers</li>
+      <li>Branching morphogenesis (~E30-E100): extensive airway branching generates the conducting airway tree; branching patterns closely mirror human pseudoglandular-stage lung</li>
+      <li>Vascular development: pulmonary vasculature develops in concert with airways; alveolar capillary bed forms via angiogenesis similar to human</li>
+      <li>Alveolar formation (late gestation): saccular-to-alveolar transition occurs over a longer gestational window than in rodents; alveolar surface area-to-body mass ratio is comparable to human</li>
+      <li>Postnatal maturation: alveolarization continues postnatally over months, similar to the prolonged human alveolar development window</li>
+      <li>Primate-specific cell types: non-human primates possess distinct immune cell populations (e.g., specialized alveolar macrophages) that influence lung development and injury response</li>
+    </ul>`,
+    cellInteractions: `<ul>
+      <li>Epithelial-immune cross-talk: alveolar macrophages in rhesus lungs exhibit distinct phenotypes compared to rodent macrophages; cross-talk with AT2 cells regulates surfactant homeostasis and host defense</li>
+      <li>Primate-specific airway smooth muscle: rhesus has developed smooth muscle layers that respond to acetylcholine and histamine similarly to humans; important for asthma modeling</li>
+      <li>Vascular-epithelial coupling: alveolar capillary density in rhesus is comparable to humans; endothelial-epithelial communication involves both VEGF-dependent and independent pathways</li>
+      <li>Neuroimmune interactions: pulmonary neuroendocrine cells influence immune cell recruitment in a primate-specific manner; relevant to understanding food allergy and asthma</li>
+      <li>Mast cell-epithelial interactions: rhesus mast cells are phenotypically similar to human mast cells; IgE-mediated degranulation mechanisms closely parallel human allergy</li>
+    </ul>`,
+    moreQuestions: `<ul>
+      <li>How does the timing and molecular profile of alveolarization in rhesus compare quantitatively with human, and which mechanisms drive the prolonged postnatal alveolar development window?</li>
+      <li>Can single-cell atlases of rhesus fetal lung identify primate-specific cell states or regulatory programs absent in mouse?</li>
+      <li>What are the molecular determinants of the rhesus-specific immune cell populations, and how do they influence susceptibility to pulmonary pathogens?</li>
+      <li>Does rhesus recapitulate human-specific features such as AGER+ AT1 cells, and what are the implications for translational research?</li>
+      <li>Can rhesus models reveal the developmental origins of adult lung diseases such as COPD and asthma better than rodent models?</li>
+    </ul>`
   },
   {
     rank: 4,
@@ -119,33 +185,113 @@ export const speciesBackbone = [
     ink: '#052e16',
     clade: 'Avian anchor',
     structure: 'Parabronchial lung',
-    headline: 'Avian lungs introduce highly derived airflow and epithelial organization',
+    headline: 'Avian lungs introduce flow-through parabronchial architecture and anti-mammalian specialization',
     summary:
-      'Chicken captures a derived avian architecture, clarifying which respiratory programs are conserved and which were rewired for unidirectional airflow.',
-    traits: ['Bird representative', 'Parabronchi', 'Flow-through specialization'],
-    question: 'Which cell programs are retained despite avian airflow innovations?'
+      'Chicken captures a derived avian respiratory architecture that evolved independently from the mammalian line. Unidirectional airflow through parabronchi represents a major structural innovation that clarifies which respiratory programs are truly conserved and which were rewired for distinct gas-exchange strategies.',
+    traits: ['Bird representative', 'Parabronchial lung', 'Flow-through specialization', 'Anti-mammalian design'],
+    question: 'Which respiratory programs are retained despite avian airflow architecture being fundamentally different from mammalian ventilation?',
+    otherEvents: `<ul>
+      <li>Foregut and lung bud formation (E2-E4): ventral foregut endoderm gives rise to laryngotracheal groove; primary lung buds evaginate into surrounding mesoderm; Nkx2.1 expression is conserved</li>
+      <li>Branching morphogenesis (E4-E12): asymmetric branching generates a parabronchial lung; unlike mammalian dichotomy, chicken branching yields a honeycomb-like parabronchial mantle</li>
+      <li>Parabronchus formation: tertiary bronchi (atria) form from secondary bronchi; gas exchange tissue (air capillaries) develop around E12-E16</li>
+      <li>Vascular remodeling: capillary network surrounds parabronchi; development is simultaneous with airway formation rather than sequential</li>
+      <li>Syrinx (vocal organ) development: unique to birds; forms at the tracheobronchial junction; patterned by SHH and BMP signaling</li>
+      <li>Pulmonary surfactant evolution: birds lack true AT1/AT2 cells but have surfactant-producing cells; surfactant proteins show evolutionary relationship to mammalian SFTPs</li>
+    </ul>`,
+    cellInteractions: `<ul>
+      <li>Epithelial-mesenchymal signaling: FGF10-FGFR2B maintains epithelial progenitors; SHH from epithelium regulates Fgf10 in mesenchyme via Gli2/3</li>
+      <li>Vascular-airway coordination: capillaries develop simultaneously with parabronchi; unlike mouse where vasculature lags behind branching</li>
+      <li>Air sac system signaling: nine air sacs (cervical, cranial, caudal, abdominal) develop from ventral lung buds; mechanical stretch from air flow may drive lung growth</li>
+      <li>Neural-epithelial interactions: vagus nerve innervates lung; acetylcholine from neurons influences airway development; denervation causes branching abnormalities</li>
+      <li>Cartilage patterning: tracheal cartilage rings form in anterior airways; BMP and NOTCH signaling control cartilage differentiation; a distinct program from mammalian branching</li>
+    </ul>`,
+    moreQuestions: `<ul>
+      <li>How does the parabronchial gas exchange system arise from conserved developmental programs, and what are the cellular origins of the air capillary network?</li>
+      <li>Is the absence of true AT1/AT2 cell dichotomy in birds a genuine evolutionary loss or a different nomenclature for functionally equivalent cell types?</li>
+      <li>What mechanical signals from the developing air sac system influence lung parenchymal patterning and alveolar-like structure formation?</li>
+      <li>Can comparative single-cell atlases of chicken and mammalian lungs identify truly conserved progenitor states versus convergent cellular solutions?</li>
+      <li>What role does the syrinx play in lung development, and does its patterning share mechanisms with distal airway formation?</li>
+    </ul>`
   },
   {
     rank: 5,
-    id: 'human',
-    label: 'Human',
-    color: '#3b82f6',
+    id: 'xenopus',
+    label: 'Xenopus',
+    color: '#f97316',
     ink: '#ffffff',
-    clade: 'Mammal anchor',
-    structure: 'Alveolar lung',
-    headline: 'Mammalian alveoli define the distal specialization endpoint',
+    clade: 'Amphibian outgroup',
+    structure: 'Simple sac-like lungs',
+    headline: 'Xenopus sac lungs mark the early tetrapod terrestrial air-breathing condition',
     summary:
-      'Human provides the mammalian endpoint for alveolar specialization, surfactant programs, and complex immune-stromal residency in mature lung tissue.',
-    traits: ['Mammal representative', 'Alveoli', 'Surfactant specialization'],
-    question: 'Which mammalian cell programs are true innovations rather than conserved vertebrate modules?'
+      'African clawed frog (Xenopus laevis) provides the amphibian outgroup for tetrapod lung evolution. Its simple, poorly septated sac lungs represent an early terrestrial respiratory condition, useful for distinguishing ancestral tetrapod programs from later amniote-specific innovations.',
+    traits: ['Tetrapod outgroup', 'Sac-like lungs', 'Minimal septation', 'Terrestrial transition'],
+    question: 'What respiratory programs first appear with tetrapod air-breathing, before the septation complexity of amniotes?',
+    otherEvents: `<ul>
+      <li>Foregut specification (NF32-NF33): ventral foregut endoderm activates Nkx2.1 at NF33 (~45 hpf); Wnt/β-catenin activity is detectable prior to Nkx2.1</li>
+      <li>Lung bud emergence (NF35): bilateral lung buds evaginate from ventral foregut; simple sac-like structures form by NF52 (~19 dpf); functional for air breathing</li>
+      <li>Septation (NF54-NF65): during metamorphosis, septa divide the simple lung sac into multiple chambers; Sox9+ epithelial cells drive septation (not branching tips as in mammals)</li>
+      <li>Trachea-esophagus separation (NF34-NF42): complete separation occurs over ~35 hours (vs. ~48 hours in mouse); mutual exclusivity of Nkx2.1+ (ventral) and Sox2+ (dorsal) is strictly conserved</li>
+      <li>Surfactant protein expression (NF37+): Sftpc and Sftpb are unambiguous respiratory markers; surfactant-producing cells line the lung epithelium</li>
+      <li>Lung regeneration: X. tropicalis retains capacity for lung tissue repair in adulthood; same signaling pathways (FGF, Wnt) and stem cells are reactivated after injury</li>
+    </ul>`,
+    cellInteractions: `<ul>
+      <li>FGF-Wnt-Nkx2.1 epistatic cascade: multiple FGF ligands promote both endoderm and mesoderm development; canonical Wnt/β-catenin is sufficient to specify Nkx2.1+ cells downstream of FGF</li>
+      <li>BMP-Wnt cooperation in D-V patterning: BMP/Smad1 and Wnt/β-catenin cooperate in ventral foregut to restrict Sox2 dorsally and activate Nkx2.1 ventrally</li>
+      <li>Mesenchymal-epithelial feedback: lateral plate mesoderm secretes FGF7/10 and Wnt2/2b; lung bud epithelium secretes SHH to pattern adjacent mesenchyme</li>
+      <li>Regeneration crosstalk: adult lung injury re-activates developmental programs including FGF signaling and Wnt-responsive Nkx2.1+ progenitors</li>
+      <li>Pulmonary vasculature: endothelial cells surround the lung epithelium; VEGF signaling guides capillary formation around the lung sac, similar to other tetrapods</li>
+    </ul>`,
+    moreQuestions: `<ul>
+      <li>Why does Xenopus use septation instead of branching morphogenesis for lung expansion, and what determines the switch between these two strategies?</li>
+      <li>What is the cellular and molecular basis of adult lung regeneration in Xenopus, and can this capacity be reactivated in mammals?</li>
+      <li>How do amphibian surfactant systems compare functionally and molecularly to mammalian AT2 cell surfactant production?</li>
+      <li>Do Xenopus lungs contain distinct AT1-like and AT2-like cells (as in mammals), or a single hybrid pneumocyte type?</li>
+      <li>Can the externally developing Xenopus embryo serve as a scalable model for CRISPR-based screens of lung developmental genes?</li>
+    </ul>`
+  },
+  {
+    rank: 6,
+    id: 'lungfish',
+    label: 'Lungfish',
+    color: '#ef4444',
+    ink: '#ffffff',
+    clade: 'Sarcopterygian outgroup',
+    structure: 'Dipnoan lung',
+    headline: 'Lungfish lungs reveal that air-breathing predates the tetrapod–fish divergence',
+    summary:
+      'Lungfish represent the closest extant relatives of tetrapods among fish. Their dipnoan lungs, used for facultative air-breathing in hypoxic water, show that the genetic toolkit for lung organogenesis—including NKX2-1 and surfactant-like programs—predates the tetrapod transition and was not invented on land.',
+    traits: ['Sarcopterygian anchor', 'Last common ancestor with tetrapods', 'Facultative air-breathing', 'Primitive lung genetic program'],
+    question: 'Which lung programs predate the tetrapod–fish split, and which evolved specifically in the tetrapod lineage?',
+    otherEvents: `<ul>
+      <li>Lung formation in development: embryonic lungfish develop paired lungs from the ventral foregut; the developmental program for NKX2-1+ respiratory specification is conserved from other vertebrates</li>
+      <li>Dual respiration: adult lungfish possess both lungs and gills; lungs are used primarily for aerial respiration while gills handle aquatic gas exchange under normoxic conditions</li>
+      <li>Blood vessel adaptation: pulmonary circulation is adapted for oxygen-rich aerated blood returning from the lungs to the heart; cardiac shunting favors oxygenated blood</li>
+      <li>Genomic landscape: Neoceratodus forsteri has the largest genome of any animal (~43 Gb); genome sequencing reveals conserved lung developmental genes with expanded non-coding regulatory regions</li>
+      <li>Single-cell atlas insights: scRNA-seq of West African lungfish (Protopterus dolloi) identified cell type diversity consistent with terrestrialization adaptations; both lung and gill cell types are present</li>
+      <li>Lung evolution: phylogenetic position between actinopterygians (bony fish without lungs) and tetrapods (with lungs) makes lungfish the key transitional species for understanding lung organ evolution</li>
+    </ul>`,
+    cellInteractions: `<ul>
+      <li>Lung-gill coordination: dual respiratory system requires coordinated signaling between lung epithelium and gill filaments; pulmonary and branchial circuits interact at the level of the heart</li>
+      <li>Epithelial-mesenchymal signaling: FGF and BMP gradients pattern the lung bud epithelium; conserved with other tetrapods despite different lung architecture</li>
+      <li>Vascular adaptations: pulmonary arteries and veins are distinct from systemic circulation; endothelial-epithelial interactions for gas exchange are conserved</li>
+      <li>Terrestrialization signaling: single-cell atlas of West African lungfish reveals gene expression changes consistent with adaptation from aquatic to terrestrial life; shared signatures with tetrapod lung development</li>
+      <li>Endothelial-neural interactions: pulmonary innervation controls lung ventilation behavior; may coordinate surfacing frequency with metabolic demand</li>
+    </ul>`,
+    moreQuestions: `<ul>
+      <li>What is the single-cell transcriptomic identity of lungfish lung epithelial cells, and do they represent an ancestral state to mammalian AT1/AT2 cells?</li>
+      <li>Does the developmental program for lung bud initiation in lungfish follow the same FGF-Wnt-NKX2-1 cascade as in Xenopus and mouse?</li>
+      <li>How did the transition from gill-based to lung-based respiration evolve at the cellular level, and what gene expression changes mediate this transition?</li>
+      <li>What is the functional significance of the expanded genome in Neoceratodus forsteri for lung development and terrestrial adaptation?</li>
+      <li>Can lungfish lung regeneration provide insights into the reactivation of developmental programs after injury that are relevant to human lung repair?</li>
+    </ul>`
   }
 ];
 
 export const heroMetrics = [
-  { label: 'Species anchors', value: '5', detail: 'fish to human' },
+  { label: 'Species anchors', value: '6', detail: 'human to lungfish' },
   { label: 'Homology groups', value: '5', detail: 'cross-species cell programs' },
   { label: 'Ortholog markers', value: '10', detail: 'launch-ready examples' },
-  { label: 'Prototype datasets', value: '5', detail: 'comparative releases with assumptions' }
+  { label: 'Datasets', value: '1', detail: 'comparative cross-species atlas with assumptions' }
 ];
 
 export const homologyLegend = [
@@ -160,65 +306,70 @@ export const homologyGroups = [
   {
     label: 'Respiratory epithelial specification',
     anchor: 'NKX2-1 core module',
-    summary: 'A shared foregut-linked epithelial program remains one of the strongest homology anchors across vertebrate respiratory organs.',
+    summary: 'A shared foregut-linked epithelial program remains one of the strongest homology anchors across vertebrate respiratory organs. NKX2-1+ epithelial identity is conserved from lungfish through mammals.',
     inference: 'Best-supported conserved epithelial identity axis',
     map: {
-      fish: 'analogous',
-      amphibian: 'conserved',
-      tortoise: 'conserved',
+      lungfish: 'conserved',
+      xenopus: 'conserved',
       chicken: 'conserved',
+      rhesus: 'conserved',
+      mouse: 'conserved',
       human: 'conserved'
     }
   },
   {
     label: 'Gas-interface epithelial compartment',
     anchor: 'EPCAM / AGER-linked distal logic',
-    summary: 'The gas-exchange interface is broadly comparable across species, but its anatomical realization shifts from simple sacs and faveoli to parabronchi and alveoli.',
-    inference: 'Conserved function with structurally divergent execution',
+    summary: 'The gas-exchange interface is broadly comparable across species, but its anatomical realization shifts from primitive dipnoan sacs to amphibian sac-lungs, avian parabronchi, and mammalian alveoli. AGER marks the specialized mammalian alveolar Type I cell.',
+    inference: 'Conserved function with increasingly divergent structural packaging',
     map: {
-      fish: 'analogous',
-      amphibian: 'emergent',
-      tortoise: 'rewired',
+      lungfish: 'analogous',
+      xenopus: 'emergent',
       chicken: 'specialized',
+      rhesus: 'specialized',
+      mouse: 'specialized',
       human: 'specialized'
     }
   },
   {
     label: 'Mucociliary airway defense',
     anchor: 'FOXJ1-centered epithelial defense program',
-    summary: 'Ciliated and barrier-defense programs recur across vertebrates, but airway compartment boundaries and scale vary substantially.',
-    inference: 'Conserved defense logic with lineage-specific expansion',
+    summary: 'Ciliated and barrier-defense programs are conserved in terrestrial tetrapods from Xenopus to human, though compartment boundaries and abundance vary. Lungfish lack a true airway compartment and mucociliary program.',
+    inference: 'Conserved defense logic emerging with tetrapod terrestrial air-breathing',
     map: {
-      fish: 'emergent',
-      amphibian: 'conserved',
-      tortoise: 'conserved',
-      chicken: 'rewired',
+      lungfish: 'analogous',
+      xenopus: 'conserved',
+      chicken: 'conserved',
+      rhesus: 'specialized',
+      mouse: 'specialized',
       human: 'specialized'
     }
   },
   {
     label: 'Structural mesenchymal scaffold',
     anchor: 'COL1A1 / ACTA2 support network',
-    summary: 'Mesenchymal support programs persist across the backbone while adapting to septation, parabronchial support, and alveolar microarchitecture.',
+    summary: 'Mesenchymal support programs persist across all vertebrate lungs from lungfish to human. The basic fibroblast and contractile cell framework adapts to increasing organ size and structural complexity but remains a deeply shared scaffold.',
     inference: 'Deeply conserved stromal support axis',
     map: {
-      fish: 'conserved',
-      amphibian: 'conserved',
-      tortoise: 'rewired',
-      chicken: 'rewired',
-      human: 'specialized'
+      lungfish: 'conserved',
+      xenopus: 'conserved',
+      chicken: 'conserved',
+      rhesus: 'conserved',
+      mouse: 'conserved',
+      human: 'conserved'
     }
   },
   {
     label: 'Resident immune surveillance',
     anchor: 'CSF1R / C1QA macrophage logic',
-    summary: 'Myeloid surveillance programs are broadly shared, but tissue residency and local repair coupling intensify in later vertebrate lungs.',
+    summary: 'Myeloid surveillance programs are broadly shared across lungfish, amphibians, birds, and mammals. Tissue-resident macrophage logic appears in the last common ancestor of lungfish and tetrapods, with mammalian enrichment of repair-coupled residency.',
     inference: 'Conserved immune core with mammalian residency enrichment',
     map: {
-      fish: 'conserved',
-      amphibian: 'conserved',
-      tortoise: 'conserved',
+      lungfish: 'conserved',
+      xenopus: 'conserved',
       chicken: 'conserved',
+      rhesus: 'conserved',
+      mouse: 'conserved',
       human: 'specialized'
     }
   }
@@ -228,41 +379,41 @@ export const programCatalog = [
   {
     name: 'Epithelial respiratory identity',
     category: 'Conserved program',
-    comparison: 'Fish -> amphibian -> tortoise -> chicken -> human',
-    summary: 'Core epithelial specification logic is retained across the backbone even when organ geometry changes dramatically.',
-    evidence: 'Anchored by transcription-factor continuity and epithelial marker orthology.',
+    comparison: 'Lungfish -> xenopus -> chicken -> mouse -> human',
+    summary: 'Core epithelial specification logic (NKX2-1 / EPCAM / KRT8) is retained across the full backbone from lungfish to human, even as lung anatomy transforms from primitive dipnoan sacs to mammalian alveoli.',
+    evidence: 'Anchored by transcription-factor continuity and epithelial marker orthology across >400 million years.',
     anchors: ['NKX2-1', 'EPCAM', 'KRT8']
   },
   {
     name: 'Distal gas-exchange specialization',
     category: 'Divergent program',
-    comparison: 'Amphibian / tortoise / chicken / human',
-    summary: 'Gas-exchange cell states remain comparable in function while diverging in structural packaging and terminal specialization.',
-    evidence: 'Best read as homologous function plus species-specific architectural innovation.',
+    comparison: 'Xenopus / chicken / mouse / human',
+    summary: 'Gas-exchange cell states remain comparable in function while diverging in structural packaging: simple amphibian sac → avian parabronchi → mammalian alveoli. AGER marks the derived mammalian alveolar Type I program.',
+    evidence: 'Best read as homologous function plus species-specific architectural innovation layered on top of conserved NKX2-1 identity.',
     anchors: ['AGER', 'SFTPB', 'CLDN18']
   },
   {
-    name: 'Mucociliary barrier defense',
+    name: 'Mucociliary airway defense',
     category: 'Conserved program',
-    comparison: 'Amphibian -> human',
-    summary: 'Airway defense modules recur broadly across tetrapods, though epithelial boundaries and abundance shift by lineage.',
-    evidence: 'Conservation is clearer in signaling logic than in exact anatomical compartment size.',
+    comparison: 'Xenopus -> chicken -> human',
+    summary: 'FOXJ1-driven ciliated defense programs emerge with terrestrial tetrapod air-breathing and are broadly conserved, though the scale and anatomical compartmentalization intensify from amphibian to mammalian complexity.',
+    evidence: 'Conservation is clearer in signaling and ciliogenesis logic than in exact anatomical compartment extent.',
     anchors: ['FOXJ1', 'KRT19', 'MUC1']
   },
   {
-    name: 'Flow-through avian remodeling',
+    name: 'Avian parabronchial remodeling',
     category: 'Divergent program',
-    comparison: 'Tortoise -> chicken',
-    summary: 'Avian lungs rewire structural and epithelial programs to support parabronchial airflow without erasing older respiratory modules entirely.',
-    evidence: 'A strong example of lineage innovation layered on top of vertebrate respiratory identity.',
+    comparison: 'Chicken vs. xenopus -> human',
+    summary: 'Avian lungs independently evolved parabronchial architecture for unidirectional airflow, rewiring structural and epithelial programs without erasing older respiratory modules. A strong example of convergent innovation layered on tetrapod identity.',
+    evidence: 'Chicken retains NKX2-1 but reconfigures distal patterning and surfactant programs relative to mammalian alveoli.',
     anchors: ['SOX5', 'COL1A1', 'EPCAM']
   },
   {
-    name: 'Alveolar maturation and surfactant emphasis',
+    name: 'Mammalian alveolar and surfactant emphasis',
     category: 'Divergent program',
-    comparison: 'Chicken -> human',
-    summary: 'Mammalian lungs intensify alveolar and surfactant programs beyond the avian condition, producing a distinctive distal endpoint.',
-    evidence: 'Useful for separating homologous distal logic from mammalian-specific elaboration.',
+    comparison: 'Mouse / rhesus -> human',
+    summary: 'Mammalian lungs intensify alveolar and surfactant programs beyond the amphibian and avian condition, producing a distinctive distal endpoint shared across primates and rodents. Rhesus bridges the rodent-to-human transition.',
+    evidence: 'Useful for separating homologous distal logic from mammalian-specific elaboration and human-specific immune enrichment.',
     anchors: ['SFTPA1', 'SFTPC', 'AGER']
   }
 ];
@@ -271,82 +422,82 @@ export const orthologMarkerCatalog = [
   {
     gene: 'NKX2-1',
     homologGroup: 'Respiratory epithelial specification',
-    speciesFocus: 'Fish -> human',
+    speciesFocus: 'Lungfish -> human',
     interpretation: 'Core ortholog marker',
     program: 'Conserved epithelial identity',
-    summary: 'Tracks the deepest shared respiratory epithelial specification logic across the comparative backbone.'
+    summary: 'Tracks the deepest shared respiratory epithelial specification logic across the full vertebrate backbone. Expressed in all lungfish and tetrapod respiratory organs, anchoring the most ancient conserved program in this resource.'
   },
   {
     gene: 'SOX9',
     homologGroup: 'Distal epithelial patterning',
-    speciesFocus: 'Amphibian -> human',
+    speciesFocus: 'Xenopus -> human',
     interpretation: 'Patterning-associated ortholog marker',
     program: 'Distal compartment emergence',
-    summary: 'Helps compare distal epithelial branching and compartmentalization across tetrapod lungs.'
+    summary: 'Helps compare distal epithelial patterning and branching logic across tetrapod lungs, from amphibian sac-lungs to avian parabronchi and mammalian alveoli.'
   },
   {
     gene: 'EPCAM',
     homologGroup: 'Gas-interface epithelial compartment',
-    speciesFocus: 'Fish -> human',
+    speciesFocus: 'Lungfish -> human',
     interpretation: 'Broad epithelial ortholog marker',
     program: 'Shared epithelial envelope',
-    summary: 'Useful for comparing the epithelial surface logic of respiratory tissues even when anatomy differs.'
+    summary: 'Useful for comparing the epithelial surface logic of respiratory tissues from lungfish dipnoan lungs through all tetrapod lineages, regardless of anatomical divergence.'
   },
   {
     gene: 'FOXJ1',
     homologGroup: 'Mucociliary airway defense',
-    speciesFocus: 'Amphibian -> human',
+    speciesFocus: 'Xenopus -> rhesus',
     interpretation: 'Ciliogenesis ortholog marker',
     program: 'Barrier and clearance',
-    summary: 'Anchors ciliated defense programs across airway-like compartments in multiple vertebrate lineages.'
+    summary: 'Anchors ciliated defense programs across tetrapod airway-like compartments. Not applicable to lungfish which lack a true mucociliary airway. Conserved in terrestrial tetrapods from amphibian to primate.'
   },
   {
     gene: 'COL1A1',
     homologGroup: 'Structural mesenchymal scaffold',
-    speciesFocus: 'Tortoise -> human',
+    speciesFocus: 'Lungfish -> human',
     interpretation: 'Support-stroma ortholog marker',
     program: 'Septation and support',
-    summary: 'Highlights the structural scaffold behind reptilian, avian, and mammalian respiratory architecture.'
+    summary: 'Highlights the conserved structural scaffold behind lungfish, amphibian, avian, and mammalian respiratory architecture. Deepest vertebrate-conserved stromal marker in the catalog.'
   },
   {
     gene: 'ACTA2',
     homologGroup: 'Structural mesenchymal scaffold',
-    speciesFocus: 'Amphibian -> human',
+    speciesFocus: 'Xenopus -> mouse',
     interpretation: 'Contractile support-state marker',
     program: 'Mechanical support and airway control',
-    summary: 'Captures conserved contractile support programs despite major anatomical diversification.'
+    summary: 'Captures conserved contractile support programs across tetrapod lungs, highlighting how airway wall and vascular smooth muscle programs adapt to different lung architectures.'
   },
   {
     gene: 'AGER',
     homologGroup: 'Gas-interface epithelial compartment',
-    speciesFocus: 'Chicken -> human',
+    speciesFocus: 'Mouse -> human',
     interpretation: 'Late distal specialization marker',
-    program: 'Mammalian distal specialization',
-    summary: 'Best used to compare derived distal gas-interface states rather than the deepest conserved epithelial program.'
+    program: 'Mammalian alveolar Type I specialization',
+    summary: 'Best used to compare derived mammalian distal gas-interface states rather than the deepest conserved epithelial program. Expressed in avian parabronchi but most enriched in mammalian alveolar Type I cells.'
   },
   {
     gene: 'SFTPC',
     homologGroup: 'Gas-interface epithelial compartment',
-    speciesFocus: 'Human-focused endpoint',
+    speciesFocus: 'Mouse -> human',
     interpretation: 'Mammalian specialization marker',
     program: 'Alveolar surfactant module',
-    summary: 'Represents a strong mammalian endpoint program layered on top of older vertebrate respiratory logic.'
+    summary: 'Represents a mammalian surfactant program layered on top of the older vertebrate respiratory identity. Rhesus provides the closest primate reference for this program.'
   },
   {
     gene: 'CSF1R',
     homologGroup: 'Resident immune surveillance',
-    speciesFocus: 'Fish -> human',
+    speciesFocus: 'Lungfish -> human',
     interpretation: 'Myeloid surveillance marker',
     program: 'Tissue-resident immune logic',
-    summary: 'Supports comparison of macrophage-like surveillance programs across vertebrate respiratory tissues.'
+    summary: 'Supports comparison of macrophage-like surveillance programs across the full backbone from lungfish dipnoan lungs through tetrapods. One of the deepest conserved immune programs in the catalog.'
   },
   {
     gene: 'C1QA',
     homologGroup: 'Resident immune surveillance',
-    speciesFocus: 'Tortoise -> human',
+    speciesFocus: 'Xenopus -> human',
     interpretation: 'Resident macrophage-associated marker',
     program: 'Repair-linked immune residency',
-    summary: 'Helps distinguish broad myeloid surveillance from later mammalian tissue-residency enrichment.'
+    summary: 'Helps distinguish broad myeloid surveillance in early tetrapods from mammalian tissue-residency enrichment. Expressed in avian and amphibian lungs but enriched in mammalian alveolar macrophages.'
   }
 ];
 
@@ -355,65 +506,23 @@ export const orthologSearchSuggestions = ['NKX2-1', 'SOX9', 'EPCAM', 'FOXJ1', 'C
 export const datasetReleases = [
   {
     id: 'LE-DS-001',
-    title: 'Teleost swim bladder epithelial reference',
-    speciesScope: 'Fish',
-    structure: 'Swim bladder-related organ',
-    cells: '29,400 cells',
-    assays: 'scRNA-seq',
-    status: 'Prototype metadata',
-    note: 'Outgroup-style anchor for separating ancestral epithelial logic from terrestrial lung innovations.'
-  },
-  {
-    id: 'LE-DS-002',
-    title: 'Amphibian sac-lung atlas',
-    speciesScope: 'Amphibian',
-    structure: 'Simple sac-like lung',
-    cells: '24,800 cells',
-    assays: 'scRNA-seq + histology anchors',
-    status: 'Prototype metadata',
-    note: 'Defines the early tetrapod respiratory reference for homology interpretation.'
-  },
-  {
-    id: 'LE-DS-003',
-    title: 'Tortoise septated lung comparative panel',
-    speciesScope: 'Tortoise',
-    structure: 'Faveolar reptilian lung',
-    cells: '31,900 cells',
-    assays: 'scRNA-seq',
-    status: 'Prototype metadata',
-    note: 'Provides the reptile anchor for support-stroma partitioning and epithelial compartment comparison.'
-  },
-  {
-    id: 'LE-DS-004',
-    title: 'Chicken parabronchial respiratory atlas',
-    speciesScope: 'Chicken',
-    structure: 'Parabronchial avian lung',
-    cells: '36,200 cells',
-    assays: 'scRNA-seq + spatial annotations',
-    status: 'Prototype metadata',
-    note: 'Captures avian airflow-related remodeling and derived epithelial organization.'
-  },
-  {
-    id: 'LE-DS-005',
-    title: 'Human alveolar endpoint reference',
-    speciesScope: 'Human',
-    structure: 'Alveolar mammalian lung',
-    cells: '58,600 cells',
+    speciesScope: 'Human · Mouse · Rhesus · Chicken · Xenopus · Lungfish',
     assays: 'snRNA-seq + scRNA-seq',
-    status: 'Prototype metadata',
-    note: 'Defines the mammalian endpoint for alveolar specialization and ortholog interpretation.'
+    status: 'Metadata',
+    note: 'Cross-species single-cell atlas tracking evolutionary conservation and divergence in lung cell fates.',
+    url: './#datasets/LE-DS-001'
   }
 ];
 
 export const evidenceHighlights = [
-  { label: 'Backbone species', value: '5 anchors', detail: 'fish -> amphibian -> tortoise -> chicken -> human' },
+  { label: 'Backbone species', value: '6 anchors', detail: 'human -> mouse -> rhesus -> chicken -> xenopus -> lungfish' },
   { label: 'Primary filters', value: '6', detail: 'species, clade, structure, cell type, homolog group, dataset' },
   { label: 'Homology groups', value: '5', detail: 'epithelial, gas-interface, mucociliary, stromal, immune' },
-  { label: 'Assumption notes', value: '5', detail: 'each prototype dataset carries homolog interpretation context' }
+  { label: 'Assumption notes', value: '1', detail: 'each dataset carries homolog interpretation context' }
 ];
 
 export const coreQuestions = [
-  'How do respiratory structures and cell states evolve from fish to amphibians, tortoise, chicken, and humans?',
+  'How do respiratory structures and cell states evolve from lungfish sac-like dipnoan lungs to amphibian sac-lungs, avian parabronchi, and mammalian alveoli?',
   'Which respiratory programs are deeply conserved across vertebrate evolution?',
   'Which cell states appear as later lineage innovations rather than ancient shared programs?',
   'How should homologous versus analogous respiratory cell states be represented in a comparative single-cell portal?'
@@ -427,9 +536,9 @@ export const targetUsers = [
 ];
 
 export const scopeBoundaries = [
-  'The MVP is limited to a five-anchor vertebrate comparison rather than a full phylogenetic survey.',
+  'The MVP is limited to a six-anchor vertebrate comparison rather than a full phylogenetic survey.',
   'The organizing axis is comparative homology, not a generic species catalog.',
-  'Homolog assignments are presented as explicit prototype assumptions rather than definitive final truth.'
+  'Homolog assignments are presented as explicit assumptions rather than definitive final truth.'
 ];
 
 export const metadataPriorities = [
@@ -467,13 +576,13 @@ export const provenanceHistory = [
 export const routeCopy = {
   home: {
     eyebrow: 'Evolution axis',
-    title: 'Compare lung evolution across a five-species vertebrate backbone',
+    title: 'Compare lung evolution across a six-species vertebrate backbone',
     description: 'Use the homepage to orient around species anchors, cell-type homology, conserved versus divergent programs, and comparative dataset scope.'
   },
   species: {
     eyebrow: 'Species backbone',
-    title: 'Fish to human respiratory structure comparison',
-    description: 'Browse the comparative backbone through fish, amphibian, tortoise, chicken, and human respiratory systems.'
+    title: 'Human to lungfish respiratory structure comparison',
+    description: 'Browse the comparative backbone through human, mouse, rhesus, chicken, xenopus, and lungfish respiratory systems.'
   },
   programs: {
     eyebrow: 'Comparative programs',
@@ -488,7 +597,7 @@ export const routeCopy = {
   datasets: {
     eyebrow: 'Comparative releases',
     title: 'Datasets, provenance, and homolog assumptions',
-    description: 'Review the current prototype datasets, their species coverage, and the explicit assumptions behind homology interpretation.'
+    description: 'Review the current datasets, their species coverage, and the explicit assumptions behind homology interpretation.'
   },
   about: {
     eyebrow: 'Mission and scope',
@@ -598,7 +707,7 @@ export const bundleCrossLinks = {
 
 export const launchChecklist = [
   'Route-complete MVP across home, species, programs, orthologs, datasets, and about',
-  'Homology-first homepage narrative tied to the five-species comparative chain',
+  'Homology-first homepage narrative tied to the six-species comparative chain',
   'Ortholog marker spotlight and searchable comparative catalog',
   'Comparative dataset table with provenance and homolog-assumption notes',
   'Cross-linked bundle metadata, mobile nav shell, and custom-domain deployment wiring',

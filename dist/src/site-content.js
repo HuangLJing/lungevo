@@ -12,7 +12,7 @@ export const siteConfig = {
     about: 'About'
   },
   hero: {
-    eyebrow: 'Evolution-focused prototype',
+    eyebrow: 'Evolution-focused',
     title: 'Compare species, conserved programs, and ortholog-linked lung biology',
     description:
       'LungEvo is built for cross-species discovery, connecting conserved cell programs, ortholog markers, and evolutionary innovation across lung systems.'
@@ -40,5 +40,5 @@ export const siteConfig = {
     'Phylogeny-linked annotation packs'
   ],
   about:
-    'Prototype for the comparative evolution portal in the four-database lung program.'
+    'Comparative evolution portal in the four-database lung program.'
 };

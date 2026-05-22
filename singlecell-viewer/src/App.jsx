@@ -2,45 +2,24 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { json } from 'd3-fetch';
 import SingleCellPlot from './SingleCellPlot.jsx';
 
-const SPECIES_BACKBONE = [
-  { id: 'fish', label: 'Fish', tone: '#ef4444' },
-  { id: 'amphibian', label: 'Amphibian', tone: '#f97316' },
-  { id: 'tortoise', label: 'Tortoise', tone: '#facc15' },
-  { id: 'chicken', label: 'Chicken', tone: '#22c55e' },
-  { id: 'human', label: 'Human', tone: '#3b82f6' }
+const COMPARTMENTS = [
+  { id: 'mesenchymal', label: 'Mesenchymal', tone: '#f97316' },
+  { id: 'epithelial',  label: 'Epithelial',  tone: '#3b82f6' },
+  { id: 'endothelial', label: 'Endothelial', tone: '#ef4444' },
+  { id: 'immune',      label: 'Immune',      tone: '#22c55e' }
 ];
 
-function getInitialSpecies() {
-  const fallback = SPECIES_BACKBONE[0].id;
+function getInitialCompartment() {
+  const fallback = COMPARTMENTS[0].id;
   if (typeof window === 'undefined') return fallback;
-  const species = new URLSearchParams(window.location.search).get('species');
-  return SPECIES_BACKBONE.some((item) => item.id === species) ? species : fallback;
+  const compartment = new URLSearchParams(window.location.search).get('compartment');
+  return COMPARTMENTS.some((item) => item.id === compartment) ? compartment : fallback;
 }
 
 function getInitialMode() {
   if (typeof window === 'undefined') return 'light';
   const mode = new URLSearchParams(window.location.search).get('mode');
   return mode === 'dark' ? 'dark' : 'light';
-}
-
-function assignSpecies(x, y) {
-  const points = x.map((xValue, index) => ({
-    index,
-    score: Number(xValue || 0) + Number(y[index] || 0) * 0.18
-  }));
-
-  points.sort((a, b) => a.score - b.score);
-
-  const assignments = new Array(points.length);
-  points.forEach((point, rank) => {
-    const speciesIndex = Math.min(
-      SPECIES_BACKBONE.length - 1,
-      Math.floor((rank * SPECIES_BACKBONE.length) / Math.max(points.length, 1))
-    );
-    assignments[point.index] = SPECIES_BACKBONE[speciesIndex].id;
-  });
-
-  return assignments;
 }
 
 function hslToRgba(h, s, l) {
@@ -85,127 +64,112 @@ function categoryColor(category) {
 }
 
 export default function App() {
-  const [selectedSpecies, setSelectedSpecies] = useState(getInitialSpecies);
+  const [selectedCompartment, setSelectedCompartment] = useState(getInitialCompartment);
   const [viewerMode] = useState(getInitialMode);
   const [baseData, setBaseData] = useState([]);
   const [obsColumns, setObsColumns] = useState({});
   const [obsFields, setObsFields] = useState([]);
   const [colorField, setColorField] = useState('');
-  const [geneQuery, setGeneQuery] = useState('');
-  const [geneMatches, setGeneMatches] = useState([]);
-  const [geneIndex, setGeneIndex] = useState([]);
-  const [activeGene, setActiveGene] = useState('');
-  const [geneValues, setGeneValues] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [dataMeta, setDataMeta] = useState(null);
+  const [showCellTypeSidebar, setShowCellTypeSidebar] = useState(true);
+  const [hiddenCategories, setHiddenCategories] = useState(new Set());
 
+  // Load compartment data dynamically
   useEffect(() => {
-    async function loadStaticData() {
+    let cancelled = false;
+
+    async function loadCompartmentData() {
+      setLoading(true);
       const base = import.meta.env.BASE_URL || './';
-      const [umapColumns, metadata] = await Promise.all([
-        json(`${base}data/umap_columns.json`),
-        json(`${base}data/metadata.json`)
-      ]);
 
-      const x = umapColumns?.x || [];
-      const y = umapColumns?.y || [];
-      const organ = umapColumns?.organ || [];
-      const cellType = umapColumns?.cell_type || [];
-      const n = Math.min(x.length, y.length);
-      const speciesAssignments = assignSpecies(x, y);
+      try {
+        const [umapColumns, metadata] = await Promise.all([
+          json(`${base}data/${selectedCompartment}/umap_columns.json`),
+          json(`${base}data/${selectedCompartment}/metadata.json`)
+        ]);
 
-      const points = new Array(n);
-      for (let i = 0; i < n; i += 1) {
-        points[i] = {
-          id: i,
-          x: x[i],
-          y: y[i],
-          organ: organ[i] ?? 'All',
-          cell_type: cellType[i] ?? 'unknown',
-          species: speciesAssignments[i]
-        };
+        if (cancelled) return;
+
+        const x = umapColumns?.x || [];
+        const y = umapColumns?.y || [];
+        const cellType = umapColumns?.cell_type || [];
+        const n = Math.min(x.length, y.length);
+
+        const points = new Array(n);
+        for (let i = 0; i < n; i += 1) {
+          points[i] = {
+            id: i,
+            x: Number(x[i]),
+            y: Number(y[i]),
+            cell_type: String(cellType[i] ?? 'unknown')
+          };
+        }
+
+        setBaseData(points);
+        setObsColumns(umapColumns?.obs || {});
+        setDataMeta(metadata);
+
+        const fields = metadata?.obs_fields || [
+          { name: 'cell_type', kind: 'categorical' }
+        ];
+        setObsFields(fields);
+        setColorField(metadata?.default_color_field || 'cell_type');
+      } catch (err) {
+        console.error(`Failed to load data for ${selectedCompartment}:`, err);
+        if (!cancelled) {
+          setBaseData([]);
+          setObsColumns({});
+          setObsFields([]);
+          setColorField('');
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
       }
-
-      setBaseData(points);
-      setObsColumns({ ...(umapColumns?.obs || {}), species: speciesAssignments });
-
-      const metadataFields = metadata?.obs_fields || [
-        { name: 'cell_type', kind: 'categorical' },
-        { name: 'organ', kind: 'categorical' }
-      ];
-      const mergedFields = metadataFields.some((field) => field.name === 'species')
-        ? metadataFields
-        : [{ name: 'species', kind: 'categorical' }, ...metadataFields];
-      setObsFields(mergedFields);
-      setColorField(metadata?.default_color_field || 'cell_type');
-      setGeneIndex(metadata?.genes || []);
     }
 
-    loadStaticData();
-  }, []);
+    loadCompartmentData();
+    return () => { cancelled = true; };
+  }, [selectedCompartment]);
 
   useEffect(() => {
     document.body.setAttribute('data-mode', viewerMode);
   }, [viewerMode]);
 
+  // Reset hidden categories when color field or compartment changes
+  useEffect(() => {
+    setHiddenCategories(new Set());
+  }, [colorField, selectedCompartment]);
+
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const url = new URL(window.location.href);
-    url.searchParams.set('species', selectedSpecies);
+    url.searchParams.set('compartment', selectedCompartment);
     url.searchParams.set('mode', viewerMode);
     window.history.replaceState({}, '', url);
-    window.parent?.postMessage({ type: 'lungevo-species-change', species: selectedSpecies }, '*');
-  }, [selectedSpecies, viewerMode]);
-
-  useEffect(() => {
-    if (!geneQuery) {
-      setGeneMatches([]);
-      return;
-    }
-    const q = geneQuery.trim().toLowerCase();
-    if (!q) {
-      setGeneMatches([]);
-      return;
-    }
-    setGeneMatches(geneIndex.filter((g) => g.toLowerCase().includes(q)).slice(0, 20));
-  }, [geneQuery, geneIndex]);
-
-  async function selectGene(gene) {
-    const base = import.meta.env.BASE_URL || './';
-    setActiveGene(gene);
-    const payload = await json(`${base}data/gene_expr/${encodeURIComponent(gene)}.json`);
-    setGeneValues(payload?.values || null);
-  }
+    window.parent?.postMessage(
+      { type: 'lungevo-compartment-change', compartment: selectedCompartment },
+      '*'
+    );
+  }, [selectedCompartment, viewerMode]);
 
   const obsColor = useMemo(() => {
     if (!colorField) return [];
-    if (colorField === 'organ') return baseData.map((d) => d.organ);
     if (colorField === 'cell_type') return baseData.map((d) => d.cell_type);
-    if (colorField === 'species') return baseData.map((d) => d.species);
     return obsColumns[colorField] || [];
   }, [colorField, baseData, obsColumns]);
 
   const coloredData = useMemo(() => {
-    let geneMin = Infinity;
-    let geneMax = -Infinity;
-    if (geneValues) {
-      for (const v of geneValues) {
-        if (v < geneMin) geneMin = v;
-        if (v > geneMax) geneMax = v;
-      }
-    }
-
     const obsNumeric = obsColor.map((x) => Number(x)).filter((x) => Number.isFinite(x));
     const obsMin = obsNumeric.length ? Math.min(...obsNumeric) : 0;
     const obsMax = obsNumeric.length ? Math.max(...obsNumeric) : 1;
 
     return baseData.map((d, i) => {
-      if (geneValues) {
-        const v = Number(geneValues[i] ?? 0);
-        const t = geneMax > geneMin ? (v - geneMin) / (geneMax - geneMin) : 0.5;
-        return { ...d, color: viridisColor(t) };
-      }
       if (obsColor.length) {
         const label = obsColor[i];
-        if (label === null || label === undefined || label === '') return { ...d, color: [130, 130, 130, 180] };
+        if (label === null || label === undefined || label === '') {
+          return { ...d, color: [130, 130, 130, 180] };
+        }
         if (!Number.isNaN(Number(label)) && String(label).trim() !== '') {
           const num = Number(label);
           const t = obsMax > obsMin ? (num - obsMin) / (obsMax - obsMin) : 0.5;
@@ -215,53 +179,152 @@ export default function App() {
       }
       return { ...d, color: [140, 140, 140, 160] };
     });
-  }, [baseData, geneValues, obsColor]);
+  }, [baseData, obsColor]);
 
-  const activeSpeciesLabel = SPECIES_BACKBONE.find((item) => item.id === selectedSpecies)?.label ?? 'Fish';
+  // Group panel: unique categories for current color field
+  const uniqueCategories = useMemo(() => {
+    if (!colorField) return [];
+    const cats = new Set(obsColor);
+    cats.delete(null);
+    cats.delete(undefined);
+    cats.delete('');
+    const numeric = Array.from(cats).every((c) => !Number.isNaN(Number(c)));
+    return Array.from(cats).sort((a, b) => {
+      if (numeric) return Number(a) - Number(b);
+      return String(a).localeCompare(String(b));
+    });
+  }, [obsColor, colorField]);
+
+  const categoryCounts = useMemo(() => {
+    const counts = {};
+    for (const label of obsColor) {
+      if (label !== null && label !== undefined && label !== '') {
+        counts[label] = (counts[label] || 0) + 1;
+      }
+    }
+    return counts;
+  }, [obsColor]);
+
+  const categoryColors = useMemo(() => {
+    const map = {};
+    for (const cat of uniqueCategories) {
+      map[cat] = categoryColor(cat);
+    }
+    return map;
+  }, [uniqueCategories]);
+
+  // Filter out hidden categories from the rendered data
+  const sidebarFilteredData = useMemo(() => {
+    if (!showCellTypeSidebar || hiddenCategories.size === 0) return coloredData;
+    return coloredData.filter((d) => {
+      const label = obsColor[d.id];
+      return !hiddenCategories.has(label);
+    });
+  }, [coloredData, hiddenCategories, showCellTypeSidebar, obsColor]);
+
+  function toggleCategory(cat) {
+    setHiddenCategories((prev) => {
+      const next = new Set(prev);
+      if (next.has(cat)) next.delete(cat);
+      else next.add(cat);
+      return next;
+    });
+  }
+
+  function showAll() { setHiddenCategories(new Set()); }
+  function hideAll() { setHiddenCategories(new Set(uniqueCategories)); }
+
+  const activeCompartmentLabel =
+    COMPARTMENTS.find((item) => item.id === selectedCompartment)?.label ?? 'Mesenchymal';
+  const activeCompartmentTone =
+    COMPARTMENTS.find((item) => item.id === selectedCompartment)?.tone ?? '#888';
 
   return (
     <div className="app-wrap" data-mode={viewerMode}>
       <header>
         <h2>Single-Cell Data Viewer</h2>
-        <p>{viewerMode === 'dark' ? 'Dark' : 'Light'} mode synced from the parent lungevo species page.</p>
+        <p>
+          {viewerMode === 'dark' ? 'Dark' : 'Light'} mode &middot;
+          Real UMAP coordinates from GSE178360 lung development dataset (cell-type compartments).
+        </p>
       </header>
       <div className="dashboard-layout">
         <div>
           <div className="panel">
-            <h3>Species Backbone</h3>
-            <p className="hint">Switch the UMAP subset across five simulated species groups derived from the bundled lungdev coordinates.</p>
+            <h3>Cell Compartments</h3>
+            <p className="hint">
+              Switch between four major lung cell compartments with real UMAP coordinates
+              and louvain cluster annotations extracted from the GSE178360 dataset.
+            </p>
             <div className="species-button-grid">
-              {SPECIES_BACKBONE.map((species) => (
+              {COMPARTMENTS.map((comp) => (
                 <button
-                  key={species.id}
-                  className={`species-button ${selectedSpecies === species.id ? 'active' : ''}`}
-                  style={{ '--speciesTone': species.tone }}
-                  onClick={() => setSelectedSpecies(species.id)}
+                  key={comp.id}
+                  className={`species-button ${selectedCompartment === comp.id ? 'active' : ''}`}
+                  style={{ '--speciesTone': comp.tone }}
+                  onClick={() => setSelectedCompartment(comp.id)}
                 >
-                  {species.label}
+                  {comp.label}
                 </button>
               ))}
             </div>
-            <div className="stage-badge">Species subset: {activeSpeciesLabel}</div>
+            <div className="stage-badge">
+              Compartment:{' '}
+              <span style={{ color: activeCompartmentTone, fontWeight: 600 }}>
+                {activeCompartmentLabel}
+              </span>
+              {dataMeta && <span style={{ marginLeft: 8, opacity: 0.7 }}>({dataMeta.n_cells?.toLocaleString() ?? baseData.length.toLocaleString()} cells)</span>}
+            </div>
           </div>
           <div className="panel" style={{ marginTop: 12 }}>
             <h3>Color Controls</h3>
             <label>Obs metadata field</label>
-            <select value={colorField} onChange={(e) => { setActiveGene(''); setGeneValues(null); setColorField(e.target.value); }}>
+            <select
+              value={colorField}
+              onChange={(e) => setColorField(e.target.value)}
+            >
               <option value="">(coordinates only)</option>
-              {obsFields.map((f) => <option key={f.name} value={f.name}>{f.name} ({f.kind})</option>)}
+              {obsFields.map((f) => (
+                <option key={f.name} value={f.name}>
+                  {f.name} ({f.kind})
+                </option>
+              ))}
             </select>
-            <label style={{ marginTop: 8 }}>Gene search (var_names)</label>
-            <input value={geneQuery} onChange={(e) => setGeneQuery(e.target.value)} placeholder="e.g. LST1" />
-            {geneMatches.length > 0 && (
-              <div className="gene-list">
-                {geneMatches.map((g) => <button key={g} onClick={() => selectGene(g)}>{g}</button>)}
-              </div>
+            <p className="hint" style={{ marginTop: 8 }}>
+              {colorField
+                ? `Colored by ${colorField} — real louvain cluster annotations`
+                : 'Coordinate-only rendering (no coloring)'}
+            </p>
+            <p className="hint" style={{ fontSize: '0.75rem', color: 'var(--text-dim, #888)' }}>
+              Dataset: GSE178360 &middot; {activeCompartmentLabel} compartment &middot;
+              {dataMeta?.n_cells?.toLocaleString() ?? '?'} cells
+            </p>
+            {colorField && uniqueCategories.length > 0 && (
+              <button className="sidebar-toggle-btn"
+                onClick={() => setShowCellTypeSidebar((v) => !v)}>
+                {showCellTypeSidebar ? 'Hide' : 'Show'} group panel ({uniqueCategories.length})
+              </button>
             )}
-            <p className="hint">{activeGene ? `Colored by ${activeGene} expression (viridis)` : (colorField ? `Colored by ${colorField}` : 'Coordinate-only rendering')}</p>
           </div>
         </div>
-        <SingleCellPlot data={coloredData} selectedSpecies={selectedSpecies} speciesLabel={activeSpeciesLabel} />
+        {loading ? (
+          <div className="panel plot-panel" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <p>Loading {activeCompartmentLabel} data&hellip;</p>
+          </div>
+        ) : (
+          <SingleCellPlot
+            data={sidebarFilteredData}
+            compartmentLabel={activeCompartmentLabel}
+            showSidebar={showCellTypeSidebar}
+            uniqueCategories={uniqueCategories}
+            categoryCounts={categoryCounts}
+            categoryColors={categoryColors}
+            hiddenCategories={hiddenCategories}
+            onToggleCategory={toggleCategory}
+            onShowAll={showAll}
+            onHideAll={hideAll}
+          />
+        )}
       </div>
     </div>
   );
