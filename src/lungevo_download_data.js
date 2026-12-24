@@ -168,7 +168,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP98"
   },
   {
-    Number: 14,
+    Number: 12,
     Species: "Chlorocebus aethiops",
     Atlas: "Unclassified",
     Tissue: "Lung",
@@ -183,7 +183,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP99"
   },
   {
-    Number: 15,
+    Number: 13,
     Species: "Macaca mulatta",
     Atlas: "Unclassified",
     Tissue: "Airway",
@@ -198,7 +198,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP100"
   },
   {
-    Number: 16,
+    Number: 14,
     Species: "Mesocricetus auratus",
     Atlas: "Adult",
     Tissue: "Lung",
@@ -213,7 +213,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP101"
   },
   {
-    Number: 17,
+    Number: 15,
     Species: "Mesocricetus auratus",
     Atlas: "Unclassified",
     Tissue: "Lung",
@@ -228,7 +228,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP102"
   },
   {
-    Number: 18,
+    Number: 16,
     Species: "Macaca mulatta",
     Atlas: "Unclassified",
     Tissue: "Airway",
@@ -243,7 +243,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP103"
   },
   {
-    Number: 19,
+    Number: 17,
     Species: "Macaca mulatta",
     Atlas: "Fetal",
     Tissue: "Lung",
@@ -258,7 +258,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP104"
   },
   {
-    Number: 20,
+    Number: 18,
     Species: "11 species: duck, pigeon, dog, cat, goat, pangolin, rabbit, hamster, lizard, deer, tiger",
     Atlas: "Unclassified",
     Tissue: "Lung",
@@ -273,7 +273,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP105"
   },
   {
-    Number: 21,
+    Number: 19,
     Species: "Sus scrofa",
     Atlas: "Unclassified",
     Tissue: "Trachea",
@@ -288,7 +288,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP106"
   },
   {
-    Number: 22,
+    Number: 20,
     Species: "Macaca mulatta",
     Atlas: "Unclassified",
     Tissue: "Airway",
@@ -303,7 +303,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP107"
   },
   {
-    Number: 23,
+    Number: 21,
     Species: "Macaca mulatta",
     Atlas: "Unclassified",
     Tissue: "Airway",
@@ -318,7 +318,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP108"
   },
   {
-    Number: 24,
+    Number: 22,
     Species: "Sus scrofa",
     Atlas: "Children",
     Tissue: "Lung",
@@ -333,7 +333,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP109"
   },
   {
-    Number: 25,
+    Number: 23,
     Species: "Macaca fascicularis",
     Atlas: "Adult",
     Tissue: "Lung",
@@ -348,7 +348,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP110"
   },
   {
-    Number: 26,
+    Number: 24,
     Species: "Macaca fascicularis",
     Atlas: "Unclassified",
     Tissue: "Lung",
@@ -363,7 +363,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP111"
   },
   {
-    Number: 27,
+    Number: 25,
     Species: "Mesocricetus auratus",
     Atlas: "Unclassified",
     Tissue: "Lung",
@@ -378,7 +378,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP112"
   },
   {
-    Number: 28,
+    Number: 26,
     Species: "Gallus gallus",
     Atlas: "Newborn",
     Tissue: "Lung",
@@ -393,7 +393,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP113"
   },
   {
-    Number: 29,
+    Number: 27,
     Species: "Eonycteris spelaea",
     Atlas: "Unclassified",
     Tissue: "Lung",
@@ -408,7 +408,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP114"
   },
   {
-    Number: 30,
+    Number: 28,
     Species: "Rattus norvegicus",
     Atlas: "Fetal",
     Tissue: "Lung",
@@ -423,7 +423,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP115"
   },
   {
-    Number: 31,
+    Number: 29,
     Species: "Rattus norvegicus",
     Atlas: "Unclassified",
     Tissue: "Airway",
@@ -438,7 +438,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP116"
   },
   {
-    Number: 32,
+    Number: 30,
     Species: "Sus scrofa",
     Atlas: "Unclassified",
     Tissue: "Lung",
@@ -453,7 +453,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP117"
   },
   {
-    Number: 33,
+    Number: 31,
     Species: "Mesocricetus auratus",
     Atlas: "Unclassified",
     Tissue: "Lung",
@@ -468,7 +468,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP118"
   },
   {
-    Number: 34,
+    Number: 32,
     Species: "Sus scrofa",
     Atlas: "Children",
     Tissue: "Lung",
@@ -483,7 +483,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP119"
   },
   {
-    Number: 35,
+    Number: 33,
     Species: "Rattus norvegicus",
     Atlas: "Newborn",
     Tissue: "Lung",
@@ -498,7 +498,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP120"
   },
   {
-    Number: 36,
+    Number: 34,
     Species: "Sus scrofa",
     Atlas: "Unclassified",
     Tissue: "Airway",
@@ -513,7 +513,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP121"
   },
   {
-    Number: 37,
+    Number: 35,
     Species: "Sus scrofa",
     Atlas: "Unclassified",
     Tissue: "Lung",
@@ -528,7 +528,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP122"
   },
   {
-    Number: 38,
+    Number: 36,
     Species: "Sus scrofa",
     Atlas: "Unclassified",
     Tissue: "Airway",
@@ -543,7 +543,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP123"
   },
   {
-    Number: 39,
+    Number: 37,
     Species: "Sus scrofa",
     Atlas: "Children",
     Tissue: "Lung",
@@ -558,7 +558,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP124"
   },
   {
-    Number: 41,
+    Number: 38,
     Species: "Sus scrofa (lung-derived samples)",
     Atlas: "Unclassified",
     Tissue: "Lung",
@@ -573,7 +573,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP125"
   },
   {
-    Number: 42,
+    Number: 39,
     Species: "Rattus norvegicus",
     Atlas: "Unclassified",
     Tissue: "Lung",
@@ -588,7 +588,7 @@ export const lungevoDownloadRows = [
     share: "https://1drv.ms/f/c/fef2d3347cae0329/IgAAeLS6si9SSZ2ReixFmb4nAQR1jwrwgjB0fUtDHdSjQlo?e=8QOP126"
   },
   {
-    Number: 43,
+    Number: 40,
     Species: "Macaca nemestrina",
     Atlas: "Adult",
     Tissue: "Lung",
